@@ -1,0 +1,257 @@
+# Define o ponto de partida da consulta.
+start_node: '01-destino-geral'
+
+# Dicionário contendo todos os nós (passos) da árvore de decisão.
+nodes:
+
+  # -----------------------------------------------------------------
+  # -- NÓS DO FLUXO PRINCIPAL (OTIMIZADO)
+  # -----------------------------------------------------------------
+  01-destino-geral:
+    id: '01-destino-geral'
+    type: 'question'
+    text: "Qual o destino da viagem?"
+    options:
+      - text: "Cidade vizinha (na mesma UF ou região metropolitana)"
+        next: '12-nao-e-necessario-comarca-vizinha'
+      - text: "Outra cidade no Brasil (viagem nacional)"
+        next: '11-qual-idade'
+      - text: "Viagem para o exterior"
+        next: '27-mora-brasil-ou-exterior'
+
+  # -----------------------------------------------------------------
+  # -- FLUXO DE VIAGEM NACIONAL (RESTANTE DO FLUXO)
+  # -----------------------------------------------------------------
+  12-nao-e-necessario-comarca-vizinha:
+    id: '12-nao-e-necessario-comarca-vizinha'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Viagem para comarca vizinha (cidade na mesma unidade da federação ou região metropolitana) não exige autorização."
+
+  11-qual-idade:
+    id: '11-qual-idade'
+    type: 'question'
+    text: "Qual a idade do viajante?"
+    options:
+      - text: "16 a 18 anos"
+        next: '13-nao-e-necessario-16-a-18'
+      - text: "0 a 15 anos"
+        next: '14-nac-sozinho-ou-acompanhado'
+
+  13-nao-e-necessario-16-a-18:
+    id: '13-nao-e-necessario-16-a-18'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Adolescentes a partir de 16 anos não precisam de autorização para viajar sozinhos no Brasil."
+  
+  14-nac-sozinho-ou-acompanhado:
+    id: '14-nac-sozinho-ou-acompanhado'
+    type: 'question'
+    text: "Vai viajar sozinho(a) ou acompanhado(a)?"
+    options:
+      - text: "Sozinho(a)"
+        next: '14-nac-passaporte'
+      - text: "Acompanhado(a)"
+        next: '17-nacional-acompanhado'
+
+  14-nac-passaporte:
+    id: '14-nac-passaporte'
+    type: 'question'
+    text: "Possui passaporte com autorização para viajar desacompanhado(a) ou outra autorização (judicial/extrajudicial) válida?"
+    options:
+      - text: "Sim"
+        next: '16-nao-e-necessario-passaporte-nacional'
+      - text: "Não"
+        next: '22-autorizacao-necessaria-nacional-sozinho'
+  
+  16-nao-e-necessario-passaporte-nacional:
+    id: '16-nao-e-necessario-passaporte-nacional'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "A autorização de viagem (no passaporte ou em documento separado) é suficiente."
+    
+  22-autorizacao-necessaria-nacional-sozinho:
+    id: '22-autorizacao-necessaria-nacional-sozinho'
+    type: 'final'
+    outcome_type: 'required'
+    title: "AUTORIZAÇÃO NECESSÁRIA"
+    description: "Para viajar sozinho(a), precisa de autorização judicial ou extrajudicial."
+
+  17-nacional-acompanhado:
+    id: '17-nacional-acompanhado'
+    type: 'question'
+    text: "Quem irá acompanhar?"
+    options:
+      - text: "Pai ou mãe"
+        next: '18a-nao-e-necessario-pais'
+      - text: "Guardião ou tutor"
+        next: '18b-nao-e-necessario-tutor'
+      - text: "Avô ou avó"
+        next: '19-nao-e-necessario-avos'
+      - text: "Irmão(ã) ou tio(a) (+18 anos)"
+        next: '21-nao-e-necessario-irmao-tio'
+      - text: "Outra pessoa (+18 anos)"
+        next: '08-autorizacao-terceiro'
+
+  18a-nao-e-necessario-pais:
+    id: '18a-nao-e-necessario-pais'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Acompanhado por um dos pais."
+
+  18b-nao-e-necessario-tutor:
+    id: '18b-nao-e-necessario-tutor'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Acompanhado pelo guardião ou tutor legal (comprovado por documento)."
+
+  19-nao-e-necessario-avos:
+    id: '19-nao-e-necessario-avos'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Acompanhado por avós (parentesco comprovado por documento)."
+
+  21-nao-e-necessario-irmao-tio:
+    id: '21-nao-e-necessario-irmao-tio'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Acompanhado por irmão ou tio maior de 18 anos (parentesco comprovado por documento)."
+  
+  08-autorizacao-terceiro:
+    id: '08-autorizacao-terceiro'
+    type: 'final'
+    outcome_type: 'required'
+    title: "AUTORIZAÇÃO NECESSÁRIA"
+    description: "Acompanhado por terceiro exige autorização judicial ou extrajudicial dos pais ou responsáveis."
+
+  # -----------------------------------------------------------------
+  # -- FLUXO DE VIAGEM INTERNACIONAL (INALTERADO)
+  # -----------------------------------------------------------------
+  27-mora-brasil-ou-exterior:
+    id: '27-mora-brasil-ou-exterior'
+    type: 'question'
+    text: "Onde a criança/adolescente reside?"
+    options:
+      - text: "No Brasil"
+        next: '02-exterior'
+      - text: "No Exterior"
+        next: '28-vai-viajar-de-volta'
+
+  02-exterior:
+    id: '02-exterior'
+    type: 'question'
+    text: "Viaja sozinho(a) ou acompanhado(a)?"
+    options:
+      - text: "Sozinho(a)"
+        next: '04-exterior-sozinho'
+      - text: "Acompanhado(a)"
+        next: '05-exterior-acompanhado'
+  
+  04-exterior-sozinho:
+    id: '04-exterior-sozinho'
+    type: 'question'
+    text: "O passaporte possui autorização para viajar desacompanhado(a)?"
+    options:
+      - text: "Sim"
+        next: '16-nao-e-necessario-passaporte-internacional'
+      - text: "Não"
+        next: '22-autorizacao-necessaria-internacional-sozinho'
+  
+  16-nao-e-necessario-passaporte-internacional:
+    id: '16-nao-e-necessario-passaporte-internacional'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "A autorização já está incluída no passaporte."
+
+  22-autorizacao-necessaria-internacional-sozinho:
+    id: '22-autorizacao-necessaria-internacional-sozinho'
+    type: 'final'
+    outcome_type: 'required'
+    title: "AUTORIZAÇÃO NECESSÁRIA"
+    description: "Precisa de autorização de ambos os pais com firma reconhecida ou autorização judicial."
+
+  05-exterior-acompanhado:
+    id: '05-exterior-acompanhado'
+    type: 'question'
+    text: "Quem irá acompanhar?"
+    options:
+      - text: "Ambos os genitores"
+        next: '18a-nao-e-necessario-ambos-pais-internacional'
+      - text: "Apenas um dos genitores"
+        next: '06-autorizacao-um-genitor'
+      - text: "Guardião ou tutor"
+        next: '18b-nao-e-necessario-tutor-internacional'
+      - text: "Terceiro (maior de idade)"
+        next: '08-autorizacao-terceiro-internacional'
+
+  18a-nao-e-necessario-ambos-pais-internacional:
+    id: '18a-nao-e-necessario-ambos-pais-internacional'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Acompanhado por ambos os pais."
+    
+  18b-nao-e-necessario-tutor-internacional:
+    id: '18b-nao-e-necessario-tutor-internacional'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Acompanhado pelo guardião ou tutor legal, desde que apresente o documento oficial (Termo de Guarda/Tutela)."
+
+  06-autorizacao-um-genitor:
+    id: '06-autorizacao-um-genitor'
+    type: 'final'
+    outcome_type: 'required'
+    title: "AUTORIZAÇÃO NECESSÁRIA"
+    description: "Precisa da autorização expressa do outro genitor, com firma reconhecida."
+  
+  08-autorizacao-terceiro-internacional:
+    id: '08-autorizacao-terceiro-internacional'
+    type: 'final'
+    outcome_type: 'required'
+    title: "AUTORIZAÇÃO NECESSÁRIA"
+    description: "Precisa de autorização de ambos os pais, com firma reconhecida."
+  
+  28-vai-viajar-de-volta:
+    id: '28-vai-viajar-de-volta'
+    type: 'question'
+    text: "É uma viagem DE VOLTA ao país de residência?"
+    options:
+      - text: "Sim"
+        next: '29-viaja-volta-acomp'
+      - text: "Não"
+        next: '02-exterior'
+
+  29-viaja-volta-acomp:
+    id: '29-viaja-volta-acomp'
+    type: 'question'
+    text: "Como retorna ao país de residência?"
+    options:
+      - text: "Sozinho(a)"
+        next: '04-exterior-sozinho'
+      - text: "Com um dos genitores"
+        next: '30-viaja-volta-nao-precisa'
+      - text: "Com Outra Pessoa"
+        next: '08-autorizacao-terceiro-volta'
+
+  30-viaja-volta-nao-precisa:
+    id: '30-viaja-volta-nao-precisa'
+    type: 'final'
+    outcome_type: 'success'
+    title: "NÃO É NECESSÁRIO"
+    description: "Retornando ao país de residência com um dos pais."
+
+  08-autorizacao-terceiro-volta:
+    id: '08-autorizacao-terceiro-volta'
+    type: 'final'
+    outcome_type: 'required'
+    title: "AUTORIZAÇÃO NECESSÁRIA"
+    description: "Mesmo na volta, acompanhante terceiro precisa de autorização do(s) genitor(es) que detém a guarda no país de residência."
