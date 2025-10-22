@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { DecisionNode } from '@/lib/decisionTree';
+import { DecisionNode } from '@/app/lib/decisionTree';
 import { Container, Card, Button, Stack } from 'react-bootstrap';
 
 

@@ -1,4 +1,4 @@
-import { loadDecisionTree } from '@/lib/decisionTree';
+import { loadDecisionTree } from '@/app/lib/decisionTree';
 import DecisionTreeClient from '@/components/DecisionTreeClient';
 import ConfigurationError from '@/components/ConfigurationError'; // 1. Import the new error component
 import { Container, Row, Col } from 'react-bootstrap'; // Keep these for the layout
