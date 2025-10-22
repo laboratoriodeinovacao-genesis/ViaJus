@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@types/js-yaml": "^4.0.9",
     "bootstrap": "^5.3.8",
     "geist": "^1.5.1",

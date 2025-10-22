@@ -1,0 +1,32 @@
+# entidades.yml
+# (Este arquivo define o "formulário" a ser preenchido)
+
+- name: idade_menor
+  question: "Qual a idade do menor?"
+
+- name: tipo_viagem
+  question: "A viagem é nacional ou internacional?"
+
+- name: reside_exterior
+  question: "O menor reside no exterior?"
+
+- name: nacionalidade_reside_exterior
+  question: "O menor é brasileiro (ou tem dupla nacionalidade) e está retornando ao seu país de residência, acompanhado por um dos pais ou responsável?"
+
+- name: tipo_acompanhante_nacional_menor_16
+  question: "O menor (menor de 16) viajará sozinho, desacompanhado dos pais ou parentes, ou acompanhado por pais ou parentes?"
+
+- name: comarca_vizinha
+  question: "O menor irá viajar para uma comarca vizinha (contígua) à de sua residência, no mesmo estado ou região metropolitana?"
+
+- name: parentesco_nacional_menor_16
+  question: "O(a) acompanhante é ascendente (avós, bisavós) ou colateral maior de 18 anos, até o terceiro grau (irmãos, tios)?"
+
+- name: tipo_acompanhante_nacional_maior_16
+  question: "O menor (maior de 16) viajará sozinho ou acompanhado?"
+
+- name: tipo_acompanhante_internacional
+  question: "O(a) acompanhante é um dos pais, ambos os pais, terceiro ou o menor viajará sozinho?"
+
+- name: autorizacao_outro_genitor
+  question: "O outro genitor (que não irá viajar junto) autorizou a viagem por escrito?"
