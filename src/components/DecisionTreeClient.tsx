@@ -4,8 +4,13 @@ import { useState } from 'react';
 import { DecisionNode } from '@/lib/decisionTree';
 import { Container, Card, Button, Stack } from 'react-bootstrap';
 
+
+//descreve a forma do objeto 
+// cria um novo tipo chamado DecisionTreeClientProps
 interface DecisionTreeClientProps {
+  // define uma propriedade chamada nodes que deve ser um objeto ({...}), que funciona como um mapa
   nodes: { [key: string]: DecisionNode };
+  // define uma propriedade startNode que o unico valor deve ser do tipo DecisionNode
   startNode: DecisionNode;
 }
 

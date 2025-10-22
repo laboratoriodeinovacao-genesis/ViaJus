@@ -19,7 +19,7 @@ export interface DecisionNode{
 } 
 
 export interface DecisionTree{
-  start_node: string;
+  startNode: string;
   nodes: {
     [key: string] : DecisionNode;
   };
@@ -32,16 +32,13 @@ export interface DecisionTree{
  * @returns O objeto da árvore de decisão, com tipos definidos.
  */
 export function loadDecisionTree(): DecisionTree {
-  // Constrói o caminho para o arquivo de forma segura
+
   const filePath = path.join(process.cwd(), 'decision-tree.yaml');
   console.log('--- DEBUG: Tentando carregar o arquivo de:', filePath);
   
-  // Lê o conteúdo do arquivo
   const fileContents = fs.readFileSync(filePath, 'utf8');
   console.log('--- DEBUG: Conteúdo do arquivo lido ---\\n', fileContents);
   
-  // Parseia o conteúdo YAML e o converte para um objeto JavaScript,
-  // garantindo que ele siga a estrutura de tipos da DecisionTree.
   const data = yaml.load(fileContents) as DecisionTree;
   console.log('--- DEBUG: Objeto parseado ---\\n', JSON.stringify(data, null, 2));
   

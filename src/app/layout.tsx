@@ -28,11 +28,9 @@ export default function RootLayout({
       <body
         className={`${inter.variable} d-flex flex-column min-vh-100`}
       >
-        <AppNavbar />
         <main className="flex-grow-1">
           {children}
         </main>
-        <Footer />
       </body>
     </html>
   );
