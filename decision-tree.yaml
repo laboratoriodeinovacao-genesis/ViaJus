@@ -1,5 +1,5 @@
 # Define o ponto de partida da consulta.
-start_node: '01-destino-geral'
+startNode: '01-destino-geral'
 
 # Dicionário contendo todos os nós (passos) da árvore de decisão.
 nodes:
