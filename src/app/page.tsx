@@ -15,21 +15,6 @@ export default async function Home() {
   // 3. If everything is fine, render the page as before
   return (
     <>
-      {/* Hero Section */}
-      <Container fluid as="section" className="text-center py-5" style={{ backgroundColor: 'white' }}>
-        <Row>
-          <Col>
-            <h1 className="display-4" style={{ fontWeight: 700, color: 'var(--color-dark-blue)' }}>
-              Guia de Autorização de Viagem
-            </h1>
-            <p className="lead text-muted mt-3">
-              Responda às perguntas abaixo para determinar se a autorização de viagem é necessária.
-            </p>
-          </Col>
-        </Row>
-      </Container>
-
-      {/* Decision Tree Section */}
       <Container as="section" className="py-5">
         <DecisionTreeClient 
           nodes={decisionTree.nodes} 

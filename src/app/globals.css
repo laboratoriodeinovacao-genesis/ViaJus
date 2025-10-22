@@ -1,67 +1,17 @@
-/* Define color palette as CSS variables for easy reuse and maintainability */
+@import "tailwindcss";
+@import "tw-animate-css";
+
 :root {
   --color-dark-blue: #0a243b;
   --color-light-gray: #f3f3f3;
   --color-teal-accent: #21bdcb;
-  --font-sans: var(--font-inter); /* Updated font variable */
+  --font-sans: var(--font-montserrat); 
 }
 
-/* Apply a base style to the body */
-body {
-  /* Add a subtle gradient for visual depth */
-  background-color: #f7f7f7;
-  background-image: linear-gradient(180deg, #ffffff 0%, #f3f3f3 100%);
-  color: var(--color-dark-blue);
+body {  
+  background-color:  var(--color-light-gray);
+  color: black;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* Custom styles for react-bootstrap components to match the new theme */
-
-/* Style for the main interactive card */
-.custom-card {
-  border: 1px solid #e9ecef !important; /* Add a subtle border */
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07), 0 5px 12px rgba(0, 0, 0, 0.04); /* Refined shadow */
-  border-radius: 16px !important; /* Slightly larger radius */
-  transition: all 0.3s ease-in-out;
-}
-
-/* Custom button style using the accent color */
-.btn-custom {
-  background-color: var(--color-teal-accent);
-  border-color: var(--color-teal-accent);
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  transition: all 0.2s ease-in-out;
-}
-
-.btn-custom:hover {
-  background-color: #1daab6; /* A slightly darker shade for hover */
-  border-color: #1daab6;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(33, 189, 203, 0.3);
-}
-
-/* Custom styles for the result alerts */
-.alert-custom {
-  border-width: 2px;
-  border-radius: 8px;
-}
-.alert-custom-success {
-  background-color: #eafbf7;
-  border-color: #28a745;
-  color: #155724;
-}
-.alert-custom-danger {
-  background-color: #fdeeee;
-  border-color: #dc3545;
-  color: #721c24;
-}
-.alert-custom-info {
-  background-color: #eef7ff;
-  border-color: #0d6efd;
-  color: #0c5460;
-}
-

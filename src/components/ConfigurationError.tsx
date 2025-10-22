@@ -6,9 +6,6 @@ interface ConfigurationErrorProps {
   missingNodeId: string;
 }
 
-/**
- * Um Client Component dedicado a exibir a mensagem de erro de configuração.
- */
 export default function ConfigurationError({ missingNodeId }: ConfigurationErrorProps) {
   return (
     <Container className="py-5">

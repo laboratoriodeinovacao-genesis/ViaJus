@@ -1,27 +1,17 @@
-import Image from 'next/image'
-import Link from 'next/link'
+import Image from "next/image";
 
 export default function Header() {
     return (
-        <header>
-            <Link href="https://www.tjro.jus.br/">
+        <header className="p-4 gap-4 md:gap-8 flex flex-row items-center justify-center text-black bg-[var(--color-dark-blue)]">
+            <div className="flex-shrink-0">
                 <Image
-                    src="/logoTJRO.svg" alt="Tribunal de Justiça do Estado de Rondônia"
-                    width={500} height={500}
+                    src="/logoBrancaViaJus.svg" alt="Autorização de Viagens para Criança e Adolescente"
+                    width={100} height={100}
                 />
-            </Link>
-            <Link href="https://emeron.tjro.jus.br/">
-                <Image
-                    src="/logoEmeron.svg" alt="Escola da Magistratura do Estado de Rondônia"
-                    width={500} height={500}
-                />
-            </Link>
-            <Link href="https://emeron.tjro.jus.br/">
-                <Image
-                    src="/logoGenesis.svg" alt="Labotório de Inovação TJRO"
-                    width={500} height={500}
-                />
-            </Link>
+            </div>
+            <div className="text-white font-bold text-left text-xl md:text-3xl">
+                Autorização de Viagens para Criança e Adolescente
+            </div>
         </header>
     );
 }
