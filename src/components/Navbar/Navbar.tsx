@@ -4,7 +4,7 @@ import Link from "next/link"
 export default function Navbar () {
     return (
         <nav className="bg-[var(--color-teal-accent)]">
-            <div className="flex flex-row justify-center items-center space-x-8 md:space-x-50">
+            <div className="flex flex-row justify-center items-center space-x-8 md:space-x-20">
                 <Link href="https://www.tjro.jus.br/" 
                     target="_blank" 
                     rel="noopener noreferrer">

@@ -28,7 +28,6 @@ export default function RootLayout({
       <body
         className="d-flex flex-column min-vh-100">
         <Header />
-        <Navbar />
         <main className="flex-grow-1">
           {children}
         </main>
