@@ -27,7 +27,12 @@ export function checkRules(slots: ISlots, rules: IRule[]): IResult | null {
     }
 
     if (match) {
-      return rule.result; 
+      return {
+        ruleName: rule.name, 
+        decision: rule.result.decision,
+        detail: rule.result.detail,
+        reasoning: rule.result.reasoning,
+      };
     }
   }
   return null; 

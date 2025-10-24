@@ -1,12 +1,6 @@
 # regras.yml
 # (Este arquivo define as "respostas finais" baseadas nas condições)
 
-- name: REGRA_01_NAO_VIAJA
-  condition:
-  result:
-    decison: "NÃO É NECESSÁRIO"
-    detail: "Não há viagem, portanto não se aplica a necessidade de autorização."
-    reasoning: "Art. 83 a 85 do ECA (Lei 8.069/90) e Resolução 295/2019 do CNJ."
 
 - name: REGRA_02_NACIONAL_MENOR16_SOZINHO
   condition:

@@ -34,13 +34,13 @@ export interface DecisionTree{
 export function loadDecisionTree(): DecisionTree {
 
   const filePath = path.join(process.cwd(), 'decision-tree.yaml');
-  console.log('--- DEBUG: Tentando carregar o arquivo de:', filePath);
+  // console.log('--- DEBUG: Tentando carregar o arquivo de:', filePath);
   
   const fileContents = fs.readFileSync(filePath, 'utf8');
-  console.log('--- DEBUG: Conteúdo do arquivo lido ---\\n', fileContents);
+  // console.log('--- DEBUG: Conteúdo do arquivo lido ---\\n', fileContents);
   
   const data = yaml.load(fileContents) as DecisionTree;
-  console.log('--- DEBUG: Objeto parseado ---\\n', JSON.stringify(data, null, 2));
+  // console.log('--- DEBUG: Objeto parseado ---\\n', JSON.stringify(data, null, 2));
   
   return data;
 }

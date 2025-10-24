@@ -1,72 +1,53 @@
-// /app/api/chat/route.ts
-import { NextResponse } from 'next/server';
-import { ISlots, IAssistantAction } from '@/app/lib/types';
-import { loadEntities, loadRules } from '@/app/lib/configReader';
-import { checkRules } from '@/app/lib/rulesEngine';
-import { extractEntities } from '@/app/lib/nluService';
-import { Island_Moments } from 'next/font/google';
 
-const entities = loadEntities();
-const rules = loadRules();
-const entityNames = entities.map(e => e.name);
-const entityQuestions = new Map(entities.map(e => [e.name, e.question]));
+import { NextResponse } from 'next/server';
+import { DecisionTreeConversation } from '@/app/lib/decisionTree';
+import { IAssistantAction, ISlots } from '@/app/lib/types';
+
+// NOTA: Em uma aplicação real, você precisaria de uma forma de gerenciar o estado da conversa
+// para cada usuário. Por exemplo, usando sessões, um banco de dados ou um cache.
+// Para este exemplo, vamos criar uma nova instância a cada requisição, o que significa
+// que a conversa recomeça a cada mensagem.
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const userInput: string = body.message;
-    const currentSlots: ISlots = body.slots;
 
-    const extracted: Partial<ISlots> = await extractEntities(userInput, entityNames);
+    // Como a conversa não tem estado, criamos uma nova instância a cada vez.
+    const conversation = new DecisionTreeConversation();
 
-    // Usamos .reduce() para construir um novo objeto de forma type-safe
-    const filteredExtracted = Object.entries(extracted).reduce(
-    (acc: { [key: string]: string | number | null }, [key, value]) => {
-        // Só adicionamos ao acumulador se o valor NÃO for undefined
-        if (value !== undefined) {
-        acc[key] = value;
-        }
-        return acc;
-    },
-    {} // O valor inicial é um objeto vazio que corresponde à nossa tipagem
-    );
+    // Opcional: Se o front-end estivesse mantendo o estado dos slots, poderíamos carregá-los aqui.
+    // conversation.setSlots(body.slots);
 
-    const updatedSlots: ISlots = { ...currentSlots, ...filteredExtracted };
-    
-    const decision = checkRules(updatedSlots, rules);
+    const currentNode = await conversation.processInput(userInput);
 
-    if (decision) {
-      const action: IAssistantAction = {
+    let action: IAssistantAction;
+
+    if (currentNode.type === 'final') {
+      action = {
         type: 'final',
-        answer: `${decision.decision}: ${decision.detail}`,
-        decision: decision.decision
+        answer: `${currentNode.title}: ${currentNode.description}`,
+        decision: currentNode.outcome_type || 'info',
       };
-      return NextResponse.json({ action, slots: updatedSlots });
+    } else {
+      action = {
+        type: 'question',
+        answer: currentNode.text || 'O que você gostaria de fazer?',
+        options: currentNode.options?.map(opt => opt.text),
+      };
     }
 
-    // 4. Slot-Filling: Se não há decisão, encontra a próxima pergunta
-    for (const entity of entities) {
-      if (updatedSlots[entity.name] === null) {
-        const action: IAssistantAction = {
-          type: 'question',
-          answer: entityQuestions.get(entity.name)!
-        };
-        return NextResponse.json({ action, slots: updatedSlots });
-      }
-    }
+    // Opcional: Retornar os slots atualizados para o front-end, se ele precisar.
+    // const updatedSlots = conversation.getSlots();
 
-    // 5. Fallback: Se não há regras e nem perguntas
-    const action: IAssistantAction = {
-      type: 'error',
-      answer: "Desculpe, não consegui chegar a uma conclusão. Vamos tentar novamente?"
-    };
-
-    // Reseta os slots para um novo começo
-    const initialSlots = { ...Object.fromEntries(entityNames.map(n => [n, null]))};
-    return NextResponse.json({ action, slots: initialSlots as ISlots });
+    return NextResponse.json({ action, slots: {} as ISlots }); // Slots vazios por enquanto
 
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: 'Erro interno no servidor' }, { status: 500 });
+    const action: IAssistantAction = {
+      type: 'error',
+      answer: "Desculpe, ocorreu um erro interno. Por favor, tente novamente."
+    };
+    return NextResponse.json({ action, slots: {} as ISlots }, { status: 500 });
   }
 }

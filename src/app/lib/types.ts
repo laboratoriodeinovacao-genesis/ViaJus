@@ -12,6 +12,7 @@ export interface ICondition {
 }
 
 export interface IResult {
+    ruleName: string; // Adicionado para armazenar o nome da regra que disparou este resultado
     decision: string;
     detail: string;
     reasoning: string;
@@ -35,6 +36,7 @@ export type ISlots = {
     nacionalidade_reside_exterior: string | null;
     tipo_acompanhante_internacional: string | null;
     autorizacao_outro_genitor: string | null;
+    reside_exterior: string | null;
 }
 
 export interface IAssistantAction {
