@@ -1,4 +1,3 @@
-// lib/rulesEngine.ts
 import { Chela_One } from 'next/font/google';
 import { ISlots, IRule, IResult } from './types';
 

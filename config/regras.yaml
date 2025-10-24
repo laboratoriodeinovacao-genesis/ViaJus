@@ -1,6 +1,4 @@
-# regras.yml
 # (Este arquivo define as "respostas finais" baseadas nas condições)
-
 
 - name: REGRA_02_NACIONAL_MENOR16_SOZINHO
   condition:

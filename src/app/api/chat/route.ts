@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import { DecisionTreeConversation } from '@/app/lib/decisionTree';
+import { DecisionTreeConversation } from '@/app/lib/ConversationManager';
 import { IAssistantAction, ISlots } from '@/app/lib/types';
 
 // NOTA: Em uma aplicação real, você precisaria de uma forma de gerenciar o estado da conversa
