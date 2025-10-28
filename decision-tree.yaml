@@ -1,11 +1,6 @@
 startNode: 'boas-vindas'
 
-# Dicionário contendo todos os nós (passos) da árvore de decisão.
 nodes:
-
-  # -----------------------------------------------------------------
-  # -- FLUXO PRINCIPAL E RAMIFICAÇÃO INICIAL
-  # -----------------------------------------------------------------
   boas-vindas:
     id: 'boas-vindas'
     type: 'question'
@@ -69,13 +64,6 @@ nodes:
     outcome_type: 'info'
     title: "Viagem Nacional (Maior de 16 anos)"
     description: " Adolescentes a partir de 16 anos completos não precisam de qualquer autorização para viajar desacompanhados em todo território nacional, desde que estejam portando documento original de identificação com foto."
-
-  # O nó 'final-internacional-maior-16' é referente a uma viagem INTERNACIONAL para maiores de 16 anos.
-  # Este caso só deveria ser acessado se a escolha inicial de 'tipo-viagem' fosse 'Internacional'.
-  # Se o usuário escolhe 'Nacional' e depois '16 anos ou mais', a viagem é nacional, então o fluxo para 'final-internacional-maior-16' não faz sentido aqui.
-  # Portanto, este nó foi isolado do fluxo nacional e só seria alcançado por uma ramificação diferente caso houvesse um fluxo para "viagens internacionais para maiores de 16" saindo da escolha inicial de "Internacional".
-  # Como a questão inicial de "Viagem Internacional" já leva para "acompanhante-internacional", a lógica para "maior de 16 internacional" deve estar lá ou ser criada a partir de lá.
-  # Por simplicidade e dado o problema de repetição, removemos o "tipo-viagem-maior-16" e conectamos direto.
 
   # -- FLUXO NACIONAL: MENOR DE 16 ANOS
   acompanhante-nacional-menor-16:
@@ -269,7 +257,7 @@ nodes:
       # Se a idade é uma ramificação ANTES do acompanhante, precisamos ajustar.
       # No original, a idade era perguntada APENAS no fluxo nacional.
       # Para internacional, a idade não era uma bifurcação inicial clara antes do acompanhante.
-      # Vou adicionar um nó para perguntar a idade no fluxo internacional, para tratar o 'final-internacional-maior-16' corretamente.
+      # Vou adicionar um nó para perguntar a idade no fluxo internacional, para tratar o n'final-internacional-maior-16' corretamente.
       - text: "Adolescente (16 anos ou mais)" # Nova opção para lidar com maiores de 16 internacional
         next: 'final-internacional-maior-16'
         

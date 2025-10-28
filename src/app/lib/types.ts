@@ -7,6 +7,7 @@ export interface IEntity {
 
 export interface ICondition {
     // [] -> define type key
+
     // : string | number -> defines what value is associated with each key, "|" represents a union 
     [key: string]: string | number | null;
 }
@@ -28,6 +29,7 @@ export interface IRule {
 //
 export type ISlots = {
     [key: string]: string | number | null;
+    
     age: string | null;
     type_travel: string | null;
     type_companion_nacional_bellow_16: string | null;
