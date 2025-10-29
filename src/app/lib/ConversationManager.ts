@@ -6,7 +6,8 @@ import { checkRules } from './rulesEngine';
 // A resposta do gerenciador pode ser uma pergunta ou um resultado final.
 export type ConversationResponse = 
     | { type: 'question'; question: string; options: { text: string; value: string; }[]; questionSlot: string; }
-    | { type: 'final'; result: IResult };
+    | { type: 'final'; result: IResult }
+    | { type: 'unrecognized'; message: string; };
 
 export class ConversationManager {
   private slots: Partial<ISlots> = {};
@@ -83,6 +84,9 @@ export class ConversationManager {
 
       if (Object.keys(pureSlots).length > 0) {
         this.slots = { ...this.slots, ...pureSlots };
+      } else {
+        // Se não houver slots extraídos e houver input do usuário, significa que não entendemos.
+        return { type: 'unrecognized', message: 'Desculpe, não entendi sua solicitação. Por favor, seja mais específico ou tente reformular sua pergunta.' };
       }
     }
 

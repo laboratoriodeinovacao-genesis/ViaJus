@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { DecisionNode } from '@/app/lib/decision-tree-loader';
 import { Container, Card, Button, Stack } from 'react-bootstrap';
+import FinalMessageRenderer from './FinalMessageRenderer';
 
 
 //descreve a forma do objeto 
@@ -78,7 +79,7 @@ export default function DecisionTreeClient({ nodes, startNode }: DecisionTreeCli
           {currentNode.type === 'final' && (
             <div className={`alert-custom ${getAlertCustomClass(currentNode.outcome_type)}`}>
               <h3 style={{ fontWeight: '700' }}>{currentNode.title}</h3>
-              <p style={{ whiteSpace: 'pre-wrap', textAlign: 'left' }}>{currentNode.description}</p>
+              <FinalMessageRenderer text={currentNode.description || ''} />
             </div>
           )}
         </Card.Body>

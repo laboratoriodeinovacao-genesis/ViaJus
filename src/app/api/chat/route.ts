@@ -22,8 +22,13 @@ export async function POST(request: Request) {
       const { result } = response;
       action = {
         type: 'final',
-        answer: `${result.decision}\n\n${result.detail}\n\nFundamentação: ${result.reasoning}`,
+        answer: `# ${result.decision}\n\n## Detalhes:\n${result.detail}\n\n## Fundamentação:\n${result.reasoning.split('\n').map(line => `* ${line}`).join('\n')}`,
         decision: result.decision.includes("NÃO PRECISA") ? 'success' : 'required',
+      };
+    } else if (response.type === 'unrecognized') {
+      action = {
+        type: 'unrecognized',
+        answer: response.message,
       };
     } else { // type === 'question'
       action = {

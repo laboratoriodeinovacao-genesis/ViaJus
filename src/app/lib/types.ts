@@ -36,7 +36,7 @@ export type ISlots = {
 }
 
 export interface IAssistantAction {
-  type: 'question' | 'final' | 'error';
+  type: 'question' | 'final' | 'error' | 'unrecognized';
   answer: string;
   decision?: string; 
   options?: { text: string; value: string; }[];
