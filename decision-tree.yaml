@@ -7,7 +7,6 @@ nodes:
     text: |
       Olá! Sou o assistente virtual do Tribunal de Justiça.
       Estou aqui para ajudar você a solicitar a autorização de viagem para crianças e adolescentes.
-      
       Siga as etapas do menu para saber se a autorização é mesmo necessária no seu caso.
 
     options:
