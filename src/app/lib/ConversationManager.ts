@@ -27,8 +27,19 @@ export class ConversationManager {
    * Encontra a próxima pergunta a ser feita com base nos slots que faltam para as regras.
    */
   private getNextQuestion(): { question: string; options: { text: string; value: string; }[]; questionSlot: string; } | null {
-    // Itera sobre todas as regras para encontrar o primeiro slot em falta.
-    for (const rule of this.rules) {
+    // 1. Filtra as regras para encontrar candidatas viáveis.
+    const viableRules = this.rules.filter(rule => {
+      for (const key in rule.conditions) {
+        // Se um slot já preenchido contradiz a condição da regra, ela não é viável.
+        if (this.slots.hasOwnProperty(key) && this.slots[key] !== rule.conditions[key]) {
+          return false;
+        }
+      }
+      return true; // A regra é viável se nenhuma contradição foi encontrada.
+    });
+
+    // 2. Itera sobre as regras viáveis para encontrar o primeiro slot em falta.
+    for (const rule of viableRules) {
       for (const conditionKey in rule.conditions) {
         // Se o slot necessário para esta condição ainda não foi preenchido, faz a pergunta.
         if (!this.slots.hasOwnProperty(conditionKey)) {
@@ -40,6 +51,7 @@ export class ConversationManager {
         }
       }
     }
+
     return null; // Não há mais perguntas a serem feitas
   }
 
@@ -54,10 +66,16 @@ export class ConversationManager {
     // 2. Se não, e houver texto livre, usa a NLU para extrair entidades.
     else if (userInput) {
       const extracted = await extractEntities(userInput, []);
-      const { intent, ...extractedSlots } = extracted;
+      
+      // O modelo pode retornar os slots na raiz ou dentro de uma propriedade "entities".
+      // Esta lógica lida com ambos os casos de forma robusta.
+      const rawSlots = (extracted as any).entities || extracted;
 
-      if (Object.keys(extractedSlots).length > 0) {
-        this.slots = { ...this.slots, ...extractedSlots };
+      // Remove chaves indesejadas de forma segura, sem mutação direta que possa causar problemas.
+      const { intent, entities, ...pureSlots } = rawSlots;
+
+      if (Object.keys(pureSlots).length > 0) {
+        this.slots = { ...this.slots, ...pureSlots };
       }
     }
 
