@@ -3,36 +3,34 @@ import { NextResponse } from 'next/server';
 import { ConversationManager } from '@/app/lib/ConversationManager';
 import { IAssistantAction, ISlots } from '@/app/lib/types';
 
-// NOTA: Em uma aplicação real, o estado da conversa (slots) precisaria ser gerenciado
-// entre as requisições (ex: via sessão, cache ou no próprio cliente).
-// Para simplificar, a cada nova mensagem do usuário, reiniciamos o processo,
-// mas a lógica de conclusão rápida pode finalizar a conversa em uma única chamada.
-
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const userInput: string = body.message;
-    // No futuro, poderíamos receber os slots da requisição anterior
-    // const previousSlots: Partial<ISlots> = body.slots || {};
+    const previousSlots: Partial<ISlots> = body.slots || {};
+    const answeredSlot = body.answeredSlot; // Captura o slot respondido diretamente
 
-    // Cria uma nova instância do gerenciador para cada requisição.
-    const conversation = new ConversationManager(/* previousSlots */);
+    // Cria uma nova instância do gerenciador para cada requisição, com o estado vindo do cliente.
+    const conversation = new ConversationManager(previousSlots);
 
-    const currentNode = await conversation.processInput(userInput);
+    // Processa a entrada do usuário, passando o slot respondido se houver
+    const response = await conversation.processInput(userInput, answeredSlot);
 
     let action: IAssistantAction;
 
-    if (currentNode.type === 'final') {
+    if (response.type === 'final') {
+      const { result } = response;
       action = {
         type: 'final',
-        answer: `${currentNode.title}\n\n${currentNode.description}`,
-        decision: currentNode.outcome_type || 'info',
+        answer: `${result.decision}\n\n${result.detail}\n\nFundamentação: ${result.reasoning}`,
+        decision: result.decision.includes("NÃO PRECISA") ? 'success' : 'required',
       };
-    } else {
+    } else { // type === 'question'
       action = {
         type: 'question',
-        answer: currentNode.text || 'O que você gostaria de fazer?',
-        options: currentNode.options?.map(opt => opt.text) || [],
+        answer: response.question,
+        options: response.options || [],
+        questionSlot: response.questionSlot,
       };
     }
 

@@ -268,10 +268,6 @@ nodes:
       - text: "Pessoas que não sejam pai ou a mãe"
         value: 'terceiros'
         next: 'final-internacional-terceiros'
-      - text: "Adolescente (16 anos ou mais)"
-        value: 'maior_16'
-        fills_slot: 'age' # This option fills a different slot
-        next: 'final-internacional-maior-16'
         
   final-internacional-ambos-pais:
     id: 'final-internacional-ambos-pais'
@@ -321,14 +317,3 @@ nodes:
 
       Sem essa autorização, o menor não poderá embarcar!
 
-  final-internacional-maior-16:
-    id: 'final-internacional-maior-16'
-    type: 'final'
-    outcome_type: 'info'
-    title: "Viagem Internacional (Maior de 16 anos)"
-    description: |
-      Adolescentes a partir de 16 anos completos podem viajar para fora do país acompanhados de ambos os pais, desde que portem documento original de identificação com foto e passaporte válido.
-
-      Se viajarem com apenas um dos pais, é obrigatória autorização do outro genitor com firma reconhecida em cartório.
-      
-      Se viajarem com terceiros ou desacompanhados, será exigida autorização judicial ou autorização expressa de ambos os pais reconhecida em cartório.

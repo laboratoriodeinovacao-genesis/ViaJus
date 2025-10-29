@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react';
-import { IMessage } from '@/app/lib/types';
+import { IMessage, ISlots } from '@/app/lib/types';
 
 export default function ChatClient() {
   const [messages, setMessages] = useState<IMessage[]>([
@@ -9,21 +9,25 @@ export default function ChatClient() {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const [inputMessage, setInputMessage] = useState('');
-  const [options, setOptions] = useState<string[]>([]);
+  const [options, setOptions] = useState<{ text: string; value: string; }[]>([]);
+  const [slots, setSlots] = useState<Partial<ISlots>>({});
+  const [questionSlot, setQuestionSlot] = useState<string | null>(null);
+  const [initialSuggestion, setInitialSuggestion] = useState<string | null>(
+    "Vou fazer uma viagem nacional com meu filho de 10 anos"
+  );
 
-  const handleOptionClick = (option: string) => {
-    setInputMessage(option);
-    // handleSubmit is called implicitly by the form
-  };
+  const sendMessage = async (messageText: string, answeredSlot?: { name: string; value: string }) => {
+    if (!messageText.trim()) return;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inputMessage.trim()) return;
+    if (initialSuggestion) {
+      setInitialSuggestion(null);
+    }
 
-    const newUserMessage: IMessage = { sender: 'user', text: inputMessage.trim() };
+    const newUserMessage: IMessage = { sender: 'user', text: messageText.trim() };
     setMessages(prev => [...prev, newUserMessage]);
     setInputMessage('');
-    setOptions([]); // Clear options after sending
+    setOptions([]);
+    setQuestionSlot(null);
     setIsLoading(true);
 
     try {
@@ -32,7 +36,7 @@ export default function ChatClient() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ message: newUserMessage.text }),
+        body: JSON.stringify({ message: messageText, slots, answeredSlot }),
       });
 
       if (!response.ok) {
@@ -40,50 +44,81 @@ export default function ChatClient() {
       }
 
       const data = await response.json();
-      const assistantAction = data.action;
+      const { action, slots: updatedSlots } = data;
 
-      setMessages(prev => [...prev, { sender: 'assistant', text: assistantAction.answer }]);
+      setSlots(updatedSlots);
+      setMessages(prev => [...prev, { sender: 'assistant', text: action.answer }]);
       
-      if (assistantAction.options) {
-        setOptions(assistantAction.options);
+      if (action.options) {
+        setOptions(action.options);
+      }
+      if (action.questionSlot) {
+        setQuestionSlot(action.questionSlot);
       }
 
     } catch (error) {
       console.error('Error communicating with the assistant:', error);
-      setMessages(prev => [...prev, { sender: 'assistant', text: 'Sorry, there was an error processing your request.' }]);
+      setMessages(prev => [...prev, { sender: 'assistant', text: 'Desculpe, houve um erro ao processar sua solicitação.' }]);
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    sendMessage(inputMessage);
+  };
+
   return (
     <div style={{ maxWidth: '700px', margin: 'auto', boxShadow: '0 4px 8px rgba(0,0,0,0.1)', border: '1px solid #dee2e6', borderRadius: '0.25rem' }}>
       <h5 className="text-center" style={{ padding: '0.75rem 1.25rem', marginBottom: '0', borderBottom: '1px solid rgba(0,0,0,.125)' }}>Assistente Virtual</h5>
-      <div className="messages-list">
+      <div className="messages-list" style={{ padding: '1rem', height: '400px', overflowY: 'auto' }}>
         {messages.map((msg, index) => (
-          <div key={index} style={{ display: 'flex', justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start' }}>
-            <div className={`message-bubble ${msg.sender}`}>
-              {msg.text}
+          <div key={index} style={{ display: 'flex', justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start', marginBottom: '0.5rem' }}>
+            <div 
+              className={`message-bubble ${msg.sender}`}
+              style={{
+                padding: '0.5rem 1rem',
+                borderRadius: '1rem',
+                color: msg.sender === 'user' ? 'white' : 'black',
+                backgroundColor: msg.sender === 'user' ? '#007bff' : '#f1f0f0',
+                maxWidth: '75%',
+              }}
+            >
+              {msg.text.split('\n').map((line, i) => <div key={i}>{line}</div>)}
             </div>
           </div>
         ))}
         {isLoading && (
           <div style={{ display: 'flex' }}>
-            <div className="message-bubble assistant">...</div>
+            <div className="message-bubble assistant" style={{ padding: '0.5rem 1rem', borderRadius: '1rem', backgroundColor: '#f1f0f0' }}>...</div>
           </div>
         )}
+        {/* Bolha de sugestão inicial */}
+        {initialSuggestion && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '0.5rem', flexWrap: 'wrap' }}>
+                <span style={{ marginRight: '0.5rem', fontSize: '0.9rem', color: '#6c757d' }}>Exemplo:</span>
+                <button className="btn btn-outline-secondary m-1" onClick={() => sendMessage(initialSuggestion!)}>
+                    "{initialSuggestion}"
+                </button>
+            </div>
+        )}
+        {/* Bolhas de opções da conversa */}
         {options.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', paddingTop: '0.5rem' }}>
             {options.map((option, index) => (
-              <button key={index} className="btn btn-outline-primary m-1" onClick={() => handleOptionClick(option)}>
-                {option}
+              <button 
+                key={index} 
+                className="btn btn-outline-primary m-1" 
+                onClick={() => sendMessage(option.text, { name: questionSlot!, value: option.value })}>
+                {option.text}
               </button>
             ))}
           </div>
         )}
       </div>
       <div style={{ padding: '0.75rem 1.25rem', borderTop: '1px solid rgba(0,0,0,.125)' }}>
-        <form onSubmit={handleSubmit} style={{ display: 'flex' }}>
+        <form id="chat-form" onSubmit={handleSubmit} style={{ display: 'flex' }}>
           <input
             type="text"
             value={inputMessage}

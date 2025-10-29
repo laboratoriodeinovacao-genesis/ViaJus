@@ -3,6 +3,7 @@ import { Icon } from "next/dist/lib/metadata/types/metadata-types";
 export interface IEntity {
     name: string;
     question: string;
+    options?: { text: string; value: string; }[];
 }
 
 export interface ICondition {
@@ -45,6 +46,8 @@ export interface IAssistantAction {
   type: 'question' | 'final' | 'error';
   answer: string;
   decision?: string; 
+  options?: { text: string; value: string; }[];
+  questionSlot?: string;
 }
 
 export interface IMessage {

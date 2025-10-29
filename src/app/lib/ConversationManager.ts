@@ -1,36 +1,22 @@
-import { loadDecisionTree, DecisionTree, DecisionNode } from './decision-tree-loader';
 import { extractEntities } from './nluService';
-import { ISlots, IRule, IResult } from './types';
-import { loadRules } from './configReader';
+import { ISlots, IRule, IResult, IEntity } from './types';
+import { loadRules, loadEntities } from './configReader';
 import { checkRules } from './rulesEngine';
 
+// A resposta do gerenciador pode ser uma pergunta ou um resultado final.
+export type ConversationResponse = 
+    | { type: 'question'; question: string; options: { text: string; value: string; }[]; questionSlot: string; }
+    | { type: 'final'; result: IResult };
+
 export class ConversationManager {
-  private tree: DecisionTree;
-  private currentNode: DecisionNode;
   private slots: Partial<ISlots> = {};
   private rules: IRule[];
+  private entities: IEntity[];
 
   constructor(initialSlots: Partial<ISlots> = {}) {
-    this.tree = loadDecisionTree();
     this.rules = loadRules();
+    this.entities = loadEntities();
     this.slots = initialSlots;
-
-    // Inicia no começo da árvore
-    this.currentNode = this.tree.nodes[this.tree.startNode];
-
-    // Se o nó inicial for o de boas-vindas, avança automaticamente para a primeira pergunta real.
-    // Isso evita que as opções redundantes do nó de boas-vindas ("Solicitar autorização")
-    // sejam enviadas ao NLU, o que estava causando a extração de intenção errada.
-    if (this.currentNode.id === 'boas-vindas') {
-      const defaultOption = this.currentNode.options?.find(o => o.next === 'tipo-viagem');
-      if (defaultOption && this.tree.nodes[defaultOption.next]) {
-        this.currentNode = this.tree.nodes[defaultOption.next];
-      }
-    }
-  }
-
-  public getCurrentNode(): DecisionNode {
-    return this.currentNode;
   }
 
   public getSlots(): Partial<ISlots> {
@@ -38,60 +24,64 @@ export class ConversationManager {
   }
 
   /**
-   * Processa a entrada do usuário, extrai entidades, verifica regras para conclusão rápida
-   * e, se nenhuma conclusão for alcançada, avança na árvore de decisão.
+   * Encontra a próxima pergunta a ser feita com base nos slots que faltam para as regras.
    */
-  public async processInput(userInput: string): Promise<DecisionNode> {
-    console.log('[ConversationManager] Input do usuário:', userInput);
-
-    // 1. Extrai intenção e entidades da entrada do usuário
-    const options = this.currentNode.options?.map(o => o.text) || [];
-    const extracted = await extractEntities(userInput, options);
-    console.log('[ConversationManager] Dados extraídos pelo NLU:', extracted);
-
-
-    const { intent, ...extractedSlots } = extracted;
-    this.slots = { ...this.slots, ...extractedSlots };
-    console.log('[ConversationManager] Slots acumulados:', this.slots);
-
-
-    // 2. Verifica se uma conclusão rápida é possível com os slots atuais
-    console.log('[ConversationManager] Verificando regras com os slots atuais...');
-    const ruleResult = checkRules(this.slots, this.rules);
-    
-    console.log(ruleResult);
-
-    if (ruleResult) {
-      console.log('[ConversationManager] Regra acionada:', ruleResult.ruleName);
-      // Cria um nó final dinâmico com base no resultado da regra
-      const finalNode: DecisionNode = {
-        id: `final-rule-${ruleResult.ruleName}`,
-        type: 'final',
-        outcome_type: ruleResult.decision.includes("NÃO PRECISA") ? 'success' : 'required',
-        title: ruleResult.decision,
-        description: `${ruleResult.detail}\n\nFundamentação: ${ruleResult.reasoning}`,
-      };
-      this.currentNode = finalNode;
-      return this.currentNode;
-    }
-
-    // 3. Se nenhuma regra foi acionada, continua a navegação na árvore
-    
-
-
-    let nextNodeId: string | null = null;
-    if (intent) {
-        const chosenOption = this.currentNode.options?.find(o => o.text === intent);
-        if (chosenOption) {
-            nextNodeId = chosenOption.next;
+  private getNextQuestion(): { question: string; options: { text: string; value: string; }[]; questionSlot: string; } | null {
+    // Itera sobre todas as regras para encontrar o primeiro slot em falta.
+    for (const rule of this.rules) {
+      for (const conditionKey in rule.conditions) {
+        // Se o slot necessário para esta condição ainda não foi preenchido, faz a pergunta.
+        if (!this.slots.hasOwnProperty(conditionKey)) {
+          const entity = this.entities.find(e => e.name === conditionKey);
+          if (entity) {
+            const options = entity.options || [];
+            return { question: entity.question, options, questionSlot: entity.name };
+          }
         }
+      }
+    }
+    return null; // Não há mais perguntas a serem feitas
+  }
+
+  /**
+   * Processa a entrada do usuário, preenche slots e determina a próxima ação.
+   */
+  public async processInput(userInput: string, answeredSlot?: { name: string; value: string }): Promise<ConversationResponse> {
+    // 1. Se uma resposta direta foi fornecida (clique de botão), preenche o slot diretamente.
+    if (answeredSlot) {
+      this.slots[answeredSlot.name] = answeredSlot.value;
+    } 
+    // 2. Se não, e houver texto livre, usa a NLU para extrair entidades.
+    else if (userInput) {
+      const extracted = await extractEntities(userInput, []);
+      const { intent, ...extractedSlots } = extracted;
+
+      if (Object.keys(extractedSlots).length > 0) {
+        this.slots = { ...this.slots, ...extractedSlots };
+      }
     }
 
-    // 4. Atualiza o nó atual com base na navegação
-    if (nextNodeId && this.tree.nodes[nextNodeId]) {
-        this.currentNode = this.tree.nodes[nextNodeId];
+    // 3. Verifica se uma conclusão é possível com os slots atuais.
+    const ruleResult = checkRules(this.slots, this.rules);
+    if (ruleResult) {
+      return { type: 'final', result: ruleResult };
     }
 
-    return this.currentNode;
+    // 4. Se nenhuma regra foi acionada, obtém a próxima pergunta.
+    const nextQuestion = this.getNextQuestion();
+    if (nextQuestion) {
+      return { type: 'question', ...nextQuestion };
+    }
+
+    // 5. Se não há conclusão e nem próximas perguntas, retorna um estado de "não sei".
+    return {
+        type: 'final',
+        result: {
+            ruleName: 'Inconclusive',
+            decision: 'Não foi possível chegar a uma conclusão',
+            detail: 'Com base nas informações fornecidas, não consegui determinar a necessidade da autorização. Por favor, verifique os dados ou entre em contato com um atendente.',
+            reasoning: 'Nenhuma regra foi satisfeita com os dados informados.'
+        }
+    };
   }
 }
