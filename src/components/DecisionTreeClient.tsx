@@ -1,5 +1,4 @@
-"use client";
-
+"use client"
 import { useState } from 'react';
 import { DecisionNode } from '@/app/lib/decision-tree-loader';
 import { Container, Card, Button, Stack } from 'react-bootstrap';
@@ -79,7 +78,7 @@ export default function DecisionTreeClient({ nodes, startNode }: DecisionTreeCli
           {currentNode.type === 'final' && (
             <div className={`alert-custom ${getAlertCustomClass(currentNode.outcome_type)}`}>
               <h3 style={{ fontWeight: '700' }}>{currentNode.title}</h3>
-              <p className="mb-0">{currentNode.description}</p>
+              <p style={{ whiteSpace: 'pre-wrap', textAlign: 'left' }}>{currentNode.description}</p>
             </div>
           )}
         </Card.Body>

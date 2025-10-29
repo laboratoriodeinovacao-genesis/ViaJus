@@ -12,7 +12,7 @@ export default function ConfigurationError({ missingNodeId }: ConfigurationError
       <Alert variant="danger">
         <Alert.Heading>Erro de Configuração</Alert.Heading>
         <p>
-          O nó inicial definido em <code>decision-tree.yaml</code> (ID: &quot;<strong>{missingNodeId}</strong>&quot;) não foi encontrado na lista de nós. 
+          O nó inicial definido em <code>decision-tree.yaml</code> (ID: '<strong>{missingNodeId}</strong>') não foi encontrado na lista de nós. 
           Por favor, verifique o arquivo de configuração.
         </p>
       </Alert>
