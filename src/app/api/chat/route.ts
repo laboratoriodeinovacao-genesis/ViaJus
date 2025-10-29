@@ -1,72 +1,49 @@
-// /app/api/chat/route.ts
-import { NextResponse } from 'next/server';
-import { ISlots, IAssistantAction } from '@/app/lib/types';
-import { loadEntities, loadRules } from '@/app/lib/configReader';
-import { checkRules } from '@/app/lib/rulesEngine';
-import { extractEntities } from '@/app/lib/nluService';
-import { Island_Moments } from 'next/font/google';
 
-const entities = loadEntities();
-const rules = loadRules();
-const entityNames = entities.map(e => e.name);
-const entityQuestions = new Map(entities.map(e => [e.name, e.question]));
+import { NextResponse } from 'next/server';
+import { ConversationManager } from '@/app/lib/ConversationManager';
+import { IAssistantAction, ISlots } from '@/app/lib/types';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const userInput: string = body.message;
-    const currentSlots: ISlots = body.slots;
+    const previousSlots: Partial<ISlots> = body.slots || {};
+    const answeredSlot = body.answeredSlot; // Captura o slot respondido diretamente
 
-    const extracted: Partial<ISlots> = await extractEntities(userInput, entityNames);
+    // Cria uma nova instância do gerenciador para cada requisição, com o estado vindo do cliente.
+    const conversation = new ConversationManager(previousSlots);
 
-    // Usamos .reduce() para construir um novo objeto de forma type-safe
-    const filteredExtracted = Object.entries(extracted).reduce(
-    (acc: { [key: string]: string | number | null }, [key, value]) => {
-        // Só adicionamos ao acumulador se o valor NÃO for undefined
-        if (value !== undefined) {
-        acc[key] = value;
-        }
-        return acc;
-    },
-    {} // O valor inicial é um objeto vazio que corresponde à nossa tipagem
-    );
+    // Processa a entrada do usuário, passando o slot respondido se houver
+    const response = await conversation.processInput(userInput, answeredSlot);
 
-    const updatedSlots: ISlots = { ...currentSlots, ...filteredExtracted };
-    
-    const decision = checkRules(updatedSlots, rules);
+    let action: IAssistantAction;
 
-    if (decision) {
-      const action: IAssistantAction = {
+    if (response.type === 'final') {
+      const { result } = response;
+      action = {
         type: 'final',
-        answer: `${decision.decision}: ${decision.detail}`,
-        decision: decision.decision
+        answer: `${result.decision}\n\n${result.detail}\n\nFundamentação: ${result.reasoning}`,
+        decision: result.decision.includes("NÃO PRECISA") ? 'success' : 'required',
       };
-      return NextResponse.json({ action, slots: updatedSlots });
+    } else { // type === 'question'
+      action = {
+        type: 'question',
+        answer: response.question,
+        options: response.options || [],
+        questionSlot: response.questionSlot,
+      };
     }
 
-    // 4. Slot-Filling: Se não há decisão, encontra a próxima pergunta
-    for (const entity of entities) {
-      if (updatedSlots[entity.name] === null) {
-        const action: IAssistantAction = {
-          type: 'question',
-          answer: entityQuestions.get(entity.name)!
-        };
-        return NextResponse.json({ action, slots: updatedSlots });
-      }
-    }
+    const updatedSlots = conversation.getSlots();
 
-    // 5. Fallback: Se não há regras e nem perguntas
-    const action: IAssistantAction = {
-      type: 'error',
-      answer: "Desculpe, não consegui chegar a uma conclusão. Vamos tentar novamente?"
-    };
-
-    // Reseta os slots para um novo começo
-    const initialSlots = { ...Object.fromEntries(entityNames.map(n => [n, null]))};
-    return NextResponse.json({ action, slots: initialSlots as ISlots });
+    return NextResponse.json({ action, slots: updatedSlots });
 
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: 'Erro interno no servidor' }, { status: 500 });
+    console.error('Error processing chat message:', error);
+    const action: IAssistantAction = {
+      type: 'error',
+      answer: "Desculpe, ocorreu um erro inesperado ao processar sua mensagem. Por favor, tente novamente."
+    };
+    return NextResponse.json({ action, slots: {} as ISlots }, { status: 500 });
   }
 }

@@ -1,32 +1,57 @@
-# entidades.yml
-# (Este arquivo define o "formulário" a ser preenchido)
+- name: type_travel
+  question: "Qual o tipo de viagem será feita?"
+  options:
+    - text: "Nacional"
+      value: "nacional"
+    - text: "Internacional"
+      value: "internacional"
 
-- name: idade_menor
-  question: "Qual a idade do menor?"
+- name: age
+  question: "Qual a idade da criança ou adolescente que vai viajar?"
+  options:
+    - text: "Menor de 16 anos"
+      value: "menor_16"
+    - text: "16 anos ou mais"
+      value: "maior_16"
 
-- name: tipo_viagem
-  question: "A viagem é nacional ou internacional?"
+- name: type_companion_nacional_bellow_16
+  question: "Com quem a criança/adolescente (menor de 16) vai viajar?"
+  options:
+    - text: "Sozinha"
+      value: "sozinho"
+    - text: "Pais ou responsáveis"
+      value: "pais"
+    - text: "Tios ou Avós"
+      value: "parentes"
+    - text: "Terceiros"
+      value: "terceiros"
+    - text: "Pela tripulação de bordo"
+      value: "tripulacao"
 
-- name: reside_exterior
-  question: "O menor reside no exterior?"
+- name: transport_type
+  question: "Qual será o tipo de transporte utilizado na viagem?"
+  options:
+    - text: "Aéreo"
+      value: "aereo"
+    - text: "Terrestre"
+      value: "terrestre"
+    - text: "Fluvial"
+      value: "fluvial"
 
-- name: nacionalidade_reside_exterior
-  question: "O menor é brasileiro (ou tem dupla nacionalidade) e está retornando ao seu país de residência, acompanhado por um dos pais ou responsável?"
-
-- name: tipo_acompanhante_nacional_menor_16
-  question: "O menor (menor de 16) viajará sozinho, desacompanhado dos pais ou parentes, ou acompanhado por pais ou parentes?"
-
-- name: comarca_vizinha
-  question: "O menor irá viajar para uma comarca vizinha (contígua) à de sua residência, no mesmo estado ou região metropolitana?"
-
-- name: parentesco_nacional_menor_16
-  question: "O(a) acompanhante é ascendente (avós, bisavós) ou colateral maior de 18 anos, até o terceiro grau (irmãos, tios)?"
-
-- name: tipo_acompanhante_nacional_maior_16
-  question: "O menor (maior de 16) viajará sozinho ou acompanhado?"
+- name: airline
+  question: "Qual empresa Aérea?"
+  options:
+    - text: "Gol ou Azul"
+      value: "gol_azul"
+    - text: "Outras empresas"
+      value: "outras_empresas"
 
 - name: tipo_acompanhante_internacional
-  question: "O(a) acompanhante é um dos pais, ambos os pais, terceiro ou o menor viajará sozinho?"
-
-- name: autorizacao_outro_genitor
-  question: "O outro genitor (que não irá viajar junto) autorizou a viagem por escrito?"
+  question: "Com quem a criança/adolescente vai viajar para o exterior?"
+  options:
+    - text: "Com ambos os pais"
+      value: "ambos_pais"
+    - text: "Só com o pai ou só com a mãe"
+      value: "um_dos_pais"
+    - text: "Pessoas que não sejam pai ou a mãe"
+      value: "desacompanhado_terceiros"

@@ -1,257 +1,319 @@
-# Define o ponto de partida da consulta.
-startNode: '01-destino-geral'
+startNode: 'boas-vindas'
 
-# Dicionário contendo todos os nós (passos) da árvore de decisão.
 nodes:
+  boas-vindas:
+    id: 'boas-vindas'
+    type: 'question'
+    text: |
+      Olá! Sou o assistente virtual do Tribunal de Justiça.
+      Estou aqui para ajudar você a solicitar a autorização de viagem para crianças e adolescentes.
+  
+      Siga as etapas do menu para saber se a autorização é mesmo necessária no seu caso.
+
+    options:
+      - text: "1.  Solicitar Autorização de Viagem"
+        next: 'tipo-viagem'
+      - text: "2.  Falar com um atendente"
+        next: 'final-falar-atendente'
+
+  final-falar-atendente:
+    id: 'final-falar-atendente'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Contato com Atendente"
+    description: |
+      Você será encaminhado para falar com um atendente do Tribunal de Justiça.
+
+      O tempo de espera pode variar conforme a demanda.
+      Horário de atendimento: segunda a sexta, das 9h às 18h (exceto feriados).
+
+      Por favor, aguarde...
+
+  tipo-viagem:
+    id: 'tipo-viagem'
+    type: 'question'
+    fills_slot: 'type_travel'
+    text: |
+      Qual o tipo de viagem será feita?
+
+      (Os documentos e autorizações mudam para viagens nacionais e internacionais.)
+    options:
+      - text: "Nacional"
+        value: 'nacional'
+        next: 'idade-nacional'
+      - text: "Internacional"
+        value: 'internacional'
+        next: 'acompanhante-internacional'
 
   # -----------------------------------------------------------------
-  # -- NÓS DO FLUXO PRINCIPAL (OTIMIZADO)
+  # -- FLUXO DE VIAGEM NACIONAL
   # -----------------------------------------------------------------
-  01-destino-geral:
-    id: '01-destino-geral'
+  idade-nacional:
+    id: 'idade-nacional'
     type: 'question'
-    text: "Qual o destino da viagem?"
+    fills_slot: 'age'
+    text: |
+      Qual a idade da criança ou adolescente que vai viajar?
+      
+      A exigência de autorização varia conforme a idade da criança ou adolescente.
     options:
-      - text: "Cidade vizinha (na mesma UF ou região metropolitana)"
-        next: '12-nao-e-necessario-comarca-vizinha'
-      - text: "Outra cidade no Brasil (viagem nacional)"
-        next: '11-qual-idade'
-      - text: "Viagem para o exterior"
-        next: '27-mora-brasil-ou-exterior'
+      - text: "Menor de 16 anos"
+        value: 'menor_16'
+        next: 'acompanhante-nacional-menor-16'
+      - text: "16 anos ou mais"
+        value: 'maior_16'
+        next: 'final-nacional-maior-16' 
+        
+  final-nacional-maior-16:
+    id: 'final-nacional-maior-16'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Viagem Nacional (Maior de 16 anos)"
+    description: "Adolescentes a partir de 16 anos completos não precisam de qualquer autorização para viajar desacompanhados em todo território nacional, desde que estejam portando documento original de identificação com foto."
 
+  # -- FLUXO NACIONAL: MENOR DE 16 ANOS
+  acompanhante-nacional-menor-16:
+    id: 'acompanhante-nacional-menor-16'
+    type: 'question'
+    fills_slot: 'type_companion_nacional_bellow_16'
+    text: |
+      Com quem a criança/adolescente vai viajar?
+      
+      Selecione a opção que melhor descreve com quem a criança/adolescente irá viajar.
+      Isso ajuda a verificar se é necessária autorização judicial ou não.
+    options:
+      - text: "Sozinha"
+        value: 'sozinho'
+        next: 'final-nacional-sozinho-menor-16'
+      - text: "Pais ou responsáveis"
+        value: 'pais'
+        next: 'final-nacional-pais-menor-16'
+      - text: "Tios ou Avós"
+        value: 'parentes'
+        next: 'final-nacional-parentes-menor-16'
+      - text: "Terceiros"
+        value: 'terceiros'
+        next: 'final-nacional-terceiros-menor-16'
+      - text: "Pela tripulação de bordo"
+        next: 'tipo-transporte-tripulacao'
+        
+  final-nacional-sozinho-menor-16:
+    id: 'final-nacional-sozinho-menor-16'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Viagem Sozinho (Menor de 16 anos)"
+    description: |
+      Menores de 16 anos não podem viajar sozinhos em território nacional sem autorização judicial, exceto se for dentro da mesma região metropolitana.
+      Documentos obrigatórios para embarque:
+      – Autorização judicial emitida por juiz da Vara da Infância e Juventude;
+      – Documento da criança/adolescente: RG ou certidão de nascimento.
+      Apresente os documentos no momento do embarque, diretamente à empresa de transporte.
+      A ausência de qualquer documento pode impedir a viagem.
+
+      Válido apenas para viagens dentro do Brasil (intermunicipais e interestaduais).
+      baixe o modelo: [link]
+
+  final-nacional-pais-menor-16:
+    id: 'final-nacional-pais-menor-16'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Viagem com Pais/Responsáveis (Menor de 16 anos)"
+    description: |
+      Menores de 16 anos podem viajar com os pais ou responsáveis legais sem autorização judicial, desde que o vínculo seja comprovado.
+      Documentos obrigatórios para embarque:
+      – Do acompanhante: RG com foto.
+      – Da criança/adolescente: RG ou certidão de nascimento para comprovar filiação.
+      Apresente os documentos no momento do embarque, diretamente à empresa de transporte.
+      A ausência de qualquer documento pode impedir a viagem.
+
+      Válido apenas para viagens dentro do Brasil (intermunicipais e interestaduais).
+      
+  final-nacional-parentes-menor-16:
+    id: 'final-nacional-parentes-menor-16'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Viagem com Tios/Avós (Menor de 16 anos)"
+    description: |
+      Importante:
+      Menores de 16 anos podem viajar com os avós e tios sem autorização judicial, desde que o parentesco seja comprovado.
+      Documentos obrigatórios para embarque:
+      – Do acompanhante: RG com foto.
+      – Da criança/adolescente: Certidão de nascimento.
+      Apresente os documentos no momento do embarque, diretamente à empresa de transporte.
+      A ausência de qualquer documento pode impedir a viagem.
+
+      Válido apenas para viagens dentro do Brasil (intermunicipais e interestaduais).
+      
+  final-nacional-terceiros-menor-16:
+    id: 'final-nacional-terceiros-menor-16'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Viagem com Terceiros (Menor de 16 anos)"
+    description: |
+      Importante:
+      Menores de 16 anos só podem viajar com terceiros (sem parentesco) mediante autorização por escrito dos pais ou responsáveis, com firma reconhecida em cartório.
+      Documentos obrigatórios para embarque:
+      – Autorização escrita dos pais/responsáveis (com firma reconhecida);
+      – Documento com foto do acompanhante (RG);
+      – Documento da criança/adolescente (RG ou certidão de nascimento).
+      Apresente os documentos no momento do embarque, diretamente à empresa de transporte.
+      A ausência de qualquer documento pode impedir a viagem.
+
+      Válido apenas para viagens dentro do Brasil (intermunicipais e interestaduais).
+      Baixe o modelo de autorização aqui: [link]
+
+  tipo-transporte-tripulacao:
+    id: 'tipo-transporte-tripulacao'
+    type: 'question'
+    text: "Qual será o tipo de transporte utilizado na viagem?"
+    options:
+      - text: "Aéreo"
+        next: 'qual-empresa-aerea'
+      - text: "Terrestre"
+        next: 'final-terrestre-sozinho'
+      - text: "Fluvial"
+        next: 'final-fluvial-sozinho'
+        
+  qual-empresa-aerea:
+    id: 'qual-empresa-aerea'
+    type: 'question'
+    text: "Qual empresa Aérea?"
+    options:
+      - text: "Gol ou Azul"
+        next: 'final-aereo-gol-azul'
+      - text: "Outras empresas"
+        next: 'final-aereo-outras'
+        
+  final-aereo-gol-azul:
+    id: 'final-aereo-gol-azul'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Menor Desacompanhado (Gol ou Azul)"
+    description: |
+      Permitido com o serviço de menor desacompanhado contratado. (APENAS VOO DIRETO)
+      Documentos obrigatórios (Gol ou Azul):
+      • RG ou passaporte da criança
+      • Autorização dos pais com firma reconhecida em cartório
+      • Cópia do RG dos responsáveis
+      • Formulário da companhia (preenchido e assinado)
+
+      Consulte a companhia para confirmar todos os passos antes da viagem.
+      
+  final-aereo-outras:
+    id: 'final-aereo-outras'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Menor Desacompanhado (Outras Companhias)"
+    description: |
+      Regras variam entre empresas. É obrigatório contratar o serviço de menor desacompanhado.
+      Documentos normalmente exigidos (Outras empresas):
+      • RG ou passaporte da criança
+      • Autorização dos pais com firma reconhecida em cartório
+      • Cópia dos documentos dos responsáveis
+      • Formulários específicos da companhia (algumas exigem)
+
+      Sempre confirme com a empresa aérea antes da viagem.
+      
+  final-terrestre-sozinho:
+    id: 'final-terrestre-sozinho'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Transporte Terrestre (Menor de 16 anos)"
+    description: |
+      A criança só pode viajar sozinha com (Transporte Terrestre):
+      • Autorização por escrito com firma reconhecida
+      • Documento da criança
+
+      Regras seguem a ANTT – confirme com a empresa antes da viagem.
+      Passo a passo:
+      1) Escreva a autorização e assine.
+      2) Leve ao cartório para reconhecer firma.
+      3) Separe o documento da criança (RG ou certidão).
+      4) Entre em contato com a empresa de ônibus para confirmar as regras.
+
+  final-fluvial-sozinho:
+    id: 'final-fluvial-sozinho'
+    type: 'final'
+    outcome_type: 'info'
+    title: "Transporte Fluvial (Menor de 16 anos)"
+    description: |
+      As exigências mudam conforme a empresa (Transporte Fluvial).
+
+      Em geral, é necessário:
+      • Autorização assinada pelos responsáveis
+      • Documento da criança
+
+      Consulte a transportadora antes da viagem.
+      Passo a passo:
+      1) Preencha e assine a autorização.
+      2) Reconheça firma em cartório.
+      3) Separe o documento da criança (original ou cópia autenticada).
+      4) Ligue para a empresa fluvial para confirmar as exigências.
+      
   # -----------------------------------------------------------------
-  # -- FLUXO DE VIAGEM NACIONAL (RESTANTE DO FLUXO)
+  # -- FLUXO DE VIAGEM INTERNACIONAL
   # -----------------------------------------------------------------
-  12-nao-e-necessario-comarca-vizinha:
-    id: '12-nao-e-necessario-comarca-vizinha'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Viagem para comarca vizinha (cidade na mesma unidade da federação ou região metropolitana) não exige autorização."
-
-  11-qual-idade:
-    id: '11-qual-idade'
+  acompanhante-internacional:
+    id: 'acompanhante-internacional'
     type: 'question'
-    text: "Qual a idade do viajante?"
+    fills_slot: 'tipo_acompanhante_internacional'
+    text: "Com quem a criança/adolescente vai viajar?"
     options:
-      - text: "16 a 18 anos"
-        next: '13-nao-e-necessario-16-a-18'
-      - text: "0 a 15 anos"
-        next: '14-nac-sozinho-ou-acompanhado'
-
-  13-nao-e-necessario-16-a-18:
-    id: '13-nao-e-necessario-16-a-18'
+      - text: "Com ambos os pais"
+        value: 'ambos_pais'
+        next: 'final-internacional-ambos-pais'
+      - text: "Só com o pai ou só com a mãe"
+        value: 'um_dos_pais'
+        next: 'final-internacional-um-pai'
+      - text: "Pessoas que não sejam pai ou a mãe"
+        value: 'terceiros'
+        next: 'final-internacional-terceiros'
+        
+  final-internacional-ambos-pais:
+    id: 'final-internacional-ambos-pais'
     type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Adolescentes a partir de 16 anos não precisam de autorização para viajar sozinhos no Brasil."
-  
-  14-nac-sozinho-ou-acompanhado:
-    id: '14-nac-sozinho-ou-acompanhado'
-    type: 'question'
-    text: "Vai viajar sozinho(a) ou acompanhado(a)?"
-    options:
-      - text: "Sozinho(a)"
-        next: '14-nac-passaporte'
-      - text: "Acompanhado(a)"
-        next: '17-nacional-acompanhado'
-
-  14-nac-passaporte:
-    id: '14-nac-passaporte'
-    type: 'question'
-    text: "Possui passaporte com autorização para viajar desacompanhado(a) ou outra autorização (judicial/extrajudicial) válida?"
-    options:
-      - text: "Sim"
-        next: '16-nao-e-necessario-passaporte-nacional'
-      - text: "Não"
-        next: '22-autorizacao-necessaria-nacional-sozinho'
-  
-  16-nao-e-necessario-passaporte-nacional:
-    id: '16-nao-e-necessario-passaporte-nacional'
+    outcome_type: 'info'
+    title: "Viagem Internacional com ambos os pais"
+    description: |
+      Viagem Internacional com pai e mãe
+      Quando o menor vai viajar acompanhado dos dois responsáveis legais (pai e mãe), não é necessário apresentar nenhuma autorização por escrito.
+      Basta apresentar os documentos pessoais da criança e dos pais no momento do embarque.
+      Importante:
+      Todos devem estar com os documentos originais (ou cópias autenticadas) em bom estado e dentro da validade.
+      
+  final-internacional-um-pai:
+    id: 'final-internacional-um-pai'
     type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "A autorização de viagem (no passaporte ou em documento separado) é suficiente."
-    
-  22-autorizacao-necessaria-nacional-sozinho:
-    id: '22-autorizacao-necessaria-nacional-sozinho'
-    type: 'final'
-    outcome_type: 'required'
-    title: "AUTORIZAÇÃO NECESSÁRIA"
-    description: "Para viajar sozinho(a), precisa de autorização judicial ou extrajudicial."
+    outcome_type: 'info'
+    title: "Viagem Internacional com apenas um dos pais"
+    description: |
+      Solicitar Autorização de Viagem Internacional (menor viajando com apenas um dos pais)
+      Será necessário que o pai ou a mãe que NÃO for viajar preencha e assine um formulário de autorização.
+      Baixe o formulário oficial aqui:
+      https://www.cnj.jus.br/wp-content/uploads/2024/04/formulario-padrao-de-autorizacao-de-viagem-internacional-2024-04-05.pdf
+      Passo a passo:
+      1) Preencha todos os dados do formulário corretamente.
+      2) O responsável que não irá viajar deve assinar o documento.
+      3) Leve o formulário assinado a um cartório para reconhecer firma.
+      4) Após isso, leve a autorização reconhecida ao aeroporto no dia da viagem.
 
-  17-nacional-acompanhado:
-    id: '17-nacional-acompanhado'
-    type: 'question'
-    text: "Quem irá acompanhar?"
-    options:
-      - text: "Pai ou mãe"
-        next: '18a-nao-e-necessario-pais'
-      - text: "Guardião ou tutor"
-        next: '18b-nao-e-necessario-tutor'
-      - text: "Avô ou avó"
-        next: '19-nao-e-necessario-avos'
-      - text: "Irmão(ã) ou tio(a) (+18 anos)"
-        next: '21-nao-e-necessario-irmao-tio'
-      - text: "Outra pessoa (+18 anos)"
-        next: '08-autorizacao-terceiro'
-
-  18a-nao-e-necessario-pais:
-    id: '18a-nao-e-necessario-pais'
+      Importante:
+      Sem essa autorização reconhecida em cartório, o menor NÃO poderá embarcar!
+      
+  final-internacional-terceiros:
+    id: 'final-internacional-terceiros'
     type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Acompanhado por um dos pais."
+    outcome_type: 'info'
+    title: "Viagem Internacional com Terceiros"
+    description: |
+      Neste caso, o pai e a mãe precisam autorizar por escrito, usando o formulário oficial.
+      Baixe o formulário aqui:
+      https://www.cnj.jus.br/wp-content/uploads/2024/04/formulario-padrao-de-autorizacao-de-viagem-internacional-2024-04-05.pdf
+      Passo a passo:
+      Preencha o formulário com os dados do menor e da pessoa que irá acompanhá-lo.
+      1) O pai e a mãe devem assinar o documento.
+      2) As assinaturas devem ser reconhecidas em cartório (uma por uma).
+      3) Leve o formulário com firmas reconhecidas ao embarque.
 
-  18b-nao-e-necessario-tutor:
-    id: '18b-nao-e-necessario-tutor'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Acompanhado pelo guardião ou tutor legal (comprovado por documento)."
+      Sem essa autorização, o menor não poderá embarcar!
 
-  19-nao-e-necessario-avos:
-    id: '19-nao-e-necessario-avos'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Acompanhado por avós (parentesco comprovado por documento)."
-
-  21-nao-e-necessario-irmao-tio:
-    id: '21-nao-e-necessario-irmao-tio'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Acompanhado por irmão ou tio maior de 18 anos (parentesco comprovado por documento)."
-  
-  08-autorizacao-terceiro:
-    id: '08-autorizacao-terceiro'
-    type: 'final'
-    outcome_type: 'required'
-    title: "AUTORIZAÇÃO NECESSÁRIA"
-    description: "Acompanhado por terceiro exige autorização judicial ou extrajudicial dos pais ou responsáveis."
-
-  # -----------------------------------------------------------------
-  # -- FLUXO DE VIAGEM INTERNACIONAL (INALTERADO)
-  # -----------------------------------------------------------------
-  27-mora-brasil-ou-exterior:
-    id: '27-mora-brasil-ou-exterior'
-    type: 'question'
-    text: "Onde a criança/adolescente reside?"
-    options:
-      - text: "No Brasil"
-        next: '02-exterior'
-      - text: "No Exterior"
-        next: '28-vai-viajar-de-volta'
-
-  02-exterior:
-    id: '02-exterior'
-    type: 'question'
-    text: "Viaja sozinho(a) ou acompanhado(a)?"
-    options:
-      - text: "Sozinho(a)"
-        next: '04-exterior-sozinho'
-      - text: "Acompanhado(a)"
-        next: '05-exterior-acompanhado'
-  
-  04-exterior-sozinho:
-    id: '04-exterior-sozinho'
-    type: 'question'
-    text: "O passaporte possui autorização para viajar desacompanhado(a)?"
-    options:
-      - text: "Sim"
-        next: '16-nao-e-necessario-passaporte-internacional'
-      - text: "Não"
-        next: '22-autorizacao-necessaria-internacional-sozinho'
-  
-  16-nao-e-necessario-passaporte-internacional:
-    id: '16-nao-e-necessario-passaporte-internacional'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "A autorização já está incluída no passaporte."
-
-  22-autorizacao-necessaria-internacional-sozinho:
-    id: '22-autorizacao-necessaria-internacional-sozinho'
-    type: 'final'
-    outcome_type: 'required'
-    title: "AUTORIZAÇÃO NECESSÁRIA"
-    description: "Precisa de autorização de ambos os pais com firma reconhecida ou autorização judicial."
-
-  05-exterior-acompanhado:
-    id: '05-exterior-acompanhado'
-    type: 'question'
-    text: "Quem irá acompanhar?"
-    options:
-      - text: "Ambos os genitores"
-        next: '18a-nao-e-necessario-ambos-pais-internacional'
-      - text: "Apenas um dos genitores"
-        next: '06-autorizacao-um-genitor'
-      - text: "Guardião ou tutor"
-        next: '18b-nao-e-necessario-tutor-internacional'
-      - text: "Terceiro (maior de idade)"
-        next: '08-autorizacao-terceiro-internacional'
-
-  18a-nao-e-necessario-ambos-pais-internacional:
-    id: '18a-nao-e-necessario-ambos-pais-internacional'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Acompanhado por ambos os pais."
-    
-  18b-nao-e-necessario-tutor-internacional:
-    id: '18b-nao-e-necessario-tutor-internacional'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Acompanhado pelo guardião ou tutor legal, desde que apresente o documento oficial (Termo de Guarda/Tutela)."
-
-  06-autorizacao-um-genitor:
-    id: '06-autorizacao-um-genitor'
-    type: 'final'
-    outcome_type: 'required'
-    title: "AUTORIZAÇÃO NECESSÁRIA"
-    description: "Precisa da autorização expressa do outro genitor, com firma reconhecida."
-  
-  08-autorizacao-terceiro-internacional:
-    id: '08-autorizacao-terceiro-internacional'
-    type: 'final'
-    outcome_type: 'required'
-    title: "AUTORIZAÇÃO NECESSÁRIA"
-    description: "Precisa de autorização de ambos os pais, com firma reconhecida."
-  
-  28-vai-viajar-de-volta:
-    id: '28-vai-viajar-de-volta'
-    type: 'question'
-    text: "É uma viagem DE VOLTA ao país de residência?"
-    options:
-      - text: "Sim"
-        next: '29-viaja-volta-acomp'
-      - text: "Não"
-        next: '02-exterior'
-
-  29-viaja-volta-acomp:
-    id: '29-viaja-volta-acomp'
-    type: 'question'
-    text: "Como retorna ao país de residência?"
-    options:
-      - text: "Sozinho(a)"
-        next: '04-exterior-sozinho'
-      - text: "Com um dos genitores"
-        next: '30-viaja-volta-nao-precisa'
-      - text: "Com Outra Pessoa"
-        next: '08-autorizacao-terceiro-volta'
-
-  30-viaja-volta-nao-precisa:
-    id: '30-viaja-volta-nao-precisa'
-    type: 'final'
-    outcome_type: 'success'
-    title: "NÃO É NECESSÁRIO"
-    description: "Retornando ao país de residência com um dos pais."
-
-  08-autorizacao-terceiro-volta:
-    id: '08-autorizacao-terceiro-volta'
-    type: 'final'
-    outcome_type: 'required'
-    title: "AUTORIZAÇÃO NECESSÁRIA"
-    description: "Mesmo na volta, acompanhante terceiro precisa de autorização do(s) genitor(es) que detém a guarda no país de residência."

@@ -1,169 +1,77 @@
-# regras.yml
-# (Este arquivo define as "respostas finais" baseadas nas condições)
-
-- name: REGRA_01_NAO_VIAJA
-  condition:
-  result:
-    decison: "NÃO É NECESSÁRIO"
-    detail: "Não há viagem, portanto não se aplica a necessidade de autorização."
-    reasoning: "Art. 83 a 85 do ECA (Lei 8.069/90) e Resolução 295/2019 do CNJ."
-
-- name: REGRA_02_NACIONAL_MENOR16_SOZINHO
-  condition:
-    age: 'menor_16'
+# Regras para Viagem Nacional
+- name: REGRA_NACIONAL_MAIOR_16
+  conditions:
     type_travel: 'nacional'
+    age: 'maior_16'
+  result:
+    decision: "NÃO PRECISA DE AUTORIZAÇÃO"
+    detail: "Adolescentes a partir de 16 anos completos não precisam de qualquer autorização para viajar desacompanhados em todo território nacional, desde que estejam portando documento original de identificação com foto."
+    reasoning: "Baseado na interpretação do ECA, a exigência de autorização aplica-se a menores de 16 anos."
+
+- name: REGRA_NACIONAL_MENOR_16_SOZINHO
+  conditions:
+    type_travel: 'nacional'
+    age: 'menor_16'
     type_companion_nacional_bellow_16: 'sozinho'
   result:
-    decison: "PRECISA DE AUTORIZAÇÃO JUDICIAL"
-    detail: "Menor de 16 anos não pode viajar sozinho em território nacional sem autorização judicial."
-    reasoning: "Art. 83, § 1º, 'b', 1, do ECA."
+    decision: "PRECISA DE AUTORIZAÇÃO JUDICIAL"
+    detail: "Menores de 16 anos não podem viajar sozinhos em território nacional sem autorização judicial, exceto se for dentro da mesma região metropolitana. Documentos obrigatórios para embarque: – Autorização judicial emitida por juiz da Vara da Infância e Juventude; – Documento da criança/adolescente: RG ou certidão de nascimento."
+    reasoning: "Conforme Art. 83 do ECA."
 
-- name: REGRA_03_NACIONAL_MENOR16_PAIS_COMARCA_VIZINHA
-  condition:
-    age: 'menor_16'
+- name: REGRA_NACIONAL_MENOR_16_PAIS
+  conditions:
     type_travel: 'nacional'
+    age: 'menor_16'
     type_companion_nacional_bellow_16: 'pais'
-    comarca_vizinha: 'sim'
   result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Viagem para comarca contígua à da residência, dentro do mesmo estado ou região metropolitana, não exige autorização."
-    reasoning: "Art. 83, § 1º, 'a', do ECA."
+    decision: "NÃO PRECISA DE AUTORIZAÇÃO"
+    detail: "Menores de 16 anos podem viajar com os pais ou responsáveis legais sem autorização judicial, desde que o vínculo seja comprovado com documentos (RG, Certidão de Nascimento)."
+    reasoning: "Vínculo de parentesco direto dispensa autorização formal."
 
-- name: REGRA_04_NACIONAL_MENOR16_PAIS_OUTRA_COMARCA
-  condition:
-    age: 'menor_16'
+- name: REGRA_NACIONAL_MENOR_16_PARENTES
+  conditions:
     type_travel: 'nacional'
-    type_companion_nacional_bellow_16: 'pais'
-    comarca_vizinha: 'nao'
-  result:
-    decison: "PRECISA DE AUTORIZAÇÃO"
-    detail: "Mesmo com pais, se a viagem for para fora da comarca contígua, é necessária autorização (judicial ou cartório)."
-    reasoning: "Art. 83, caput, do ECA."
-
-- name: REGRA_05_NACIONAL_MENOR16_PARENTES_GRAU_3
-  condition:
     age: 'menor_16'
-    type_travel: 'nacional'
     type_companion_nacional_bellow_16: 'parentes'
-    parentesco_nacional_menor_16: 'ascendente_colateral_maior_3_grau'
   result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhado de ascendente ou colateral maior até 3º grau (avós, irmãos, tios), comprovando o parentesco, não precisa autorização."
-    reasoning: "Art. 83, § 1º, 'b', 2, do ECA."
+    decision: "NÃO PRECISA DE AUTORIZAÇÃO"
+    detail: "Menores de 16 anos podem viajar com avós e tios (parentes de até 3º grau) sem autorização judicial, desde que o parentesco seja comprovado por documento (Certidão de Nascimento)."
+    reasoning: "Parentesco de até 3º grau dispensa autorização formal, conforme ECA."
 
-- name: REGRA_06_NACIONAL_MENOR16_PARENTES_OUTROS
-  condition:
+- name: REGRA_NACIONAL_MENOR_16_TERCEIROS
+  conditions:
+    type_travel: 'nacional'
     age: 'menor_16'
-    type_travel: 'nacional'
-    type_companion_nacional_bellow_16: 'parentes'
-    parentesco_nacional_menor_16: 'outro_parentesco'
+    type_companion_nacional_bellow_16: 'terceiros'
   result:
-    decison: "PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhante não se enquadra como parente de até 3º grau, exigindo autorização."
-    reasoning: "Art. 83, caput, do ECA."
+    decision: "PRECISA DE AUTORIZAÇÃO (EM CARTÓRIO)"
+    detail: "Menores de 16 anos só podem viajar com terceiros (sem parentesco) mediante autorização por escrito dos pais ou responsáveis, com firma reconhecida em cartório."
+    reasoning: "Exigência do ECA para acompanhantes sem vínculo familiar direto."
 
-- name: REGRA_07_NACIONAL_MENOR16_TERCEIRO
-  condition:
-    age: 'menor_16'
-    type_travel: 'nacional'
-    type_companion_nacional_bellow_16: 'terceiro'
-  result:
-    decison: "PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhado por terceiro maior e capaz, exige autorização expressa dos pais (ou responsável) com firma reconhecida."
-    reasoning: "Art. 83, § 1º, 'b', 3, do ECA."
-
-- name: REGRA_08_NACIONAL_MAIOR16_SOZINHO
-  condition:
-    age: 'maior_16'
-    type_travel: 'nacional'
-    tipo_acompanhante_nacional_maior_16: 'sozinho'
-  result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Maior de 16 anos pode viajar sozinho em território nacional, portando documento de identificação com foto."
-    reasoning: "Art. 83, caput, do ECA (Interpretação: a exigência se aplica apenas a crianças e menores de 16)."
-
-- name: REGRA_09_NACIONAL_MAIOR16_ACOMPANHADO
-  condition:
-    age: 'maior_16'
-    type_travel: 'nacional'
-    tipo_acompanhante_nacional_maior_16: 'acompanhado'
-  result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Maior de 16 anos pode viajar acompanhado em território nacional, portando documento de identificação com foto."
-    reasoning: "Art. 83, caput, do ECA."
-
-- name: REGRA_10_INTERNACIONAL_RESIDE_EXTERIOR
-  condition:
+# Regras para Viagem Internacional
+- name: REGRA_INTERNACIONAL_AMBOS_PAIS
+  conditions:
     type_travel: 'internacional'
-    reside_exterior: 'sim'
-    nacionalidade_reside_exterior: 'brasileiro_ambas_nacionalidades'
-  result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Se o menor brasileiro reside no exterior, não precisa de autorização para retornar ao país de residência com um dos pais."
-    reasoning: "Art. 84, § 2º, do ECA e Res. 295/2019 CNJ (dispensa de autorização se comprovada a residência)."
-
-- name: REGRA_11_INTERNACIONAL_RESIDE_EXTERIOR_ESTRANGEIRO
-  condition:
-    type_travel: 'internacional'
-    reside_exterior: 'sim'
-    nacionalidade_reside_exterior: 'estrangeiro'
-  result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Menor estrangeiro, residente no exterior, não se submete à lei brasileira para autorização de viagem."
-    reasoning: "Princípio da territorialidade. Legislação brasileira aplica-se a brasileiros."
-
-- name: REGRA_12_INTERNACIONAL_NAO_RESIDE_SOZINHO
-  condition:
-    type_travel: 'internacional'
-    reside_exterior: 'nao'
-    tipo_acompanhante_internacional: 'sozinho'
-  result:
-    decison: "PRECISA DE AUTORIZAÇÃO"
-    detail: "Viagem internacional desacompanhado exige autorização de AMBOS os pais (ou responsáveis) com firma reconhecida."
-    reasoning: "Art. 84, I, do ECA."
-
-- name: REGRA_13_INTERNACIONAL_NAO_RESIDE_UM_PAI_AUTORIZADO
-  condition:
-    type_travel: 'internacional'
-    reside_exterior: 'nao'
-    tipo_acompanhante_internacional: 'um_dos_pais'
-    autorizacao_outro_genitor: 'sim'
-  result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhado de um dos pais, com autorização expressa do outro (firma reconhecida), não precisa de autorização judicial."
-    reasoning: "Art. 84, II, do ECA."
-
-- name: REGRA_14_INTERNACIONAL_NAO_RESIDE_UM_PAI_NAO_AUTORIZADO
-  condition:
-    type_travel: 'internacional'
-    reside_exterior: 'nao'
-    tipo_acompanhante_internacional: 'um_dos_pais'
-    autorizacao_outro_genitor: 'nao'
-  result:
-    decison: "PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhado de um dos pais, SEM autorização expressa do outro, precisa de autorização judicial."
-    reasoning: "Art. 84, II, do ECA e Art. 85 do ECA."
-
-- name: REGRA_15_INTERNACIONAL_NAO_RESIDE_AMBOS_PAIS
-  condition:
-    type_travel: 'internacional'
-    reside_exterior: 'nao'
     tipo_acompanhante_internacional: 'ambos_pais'
   result:
-    decison: "NÃO PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhado de ambos os pais (ou responsáveis), não precisa de autorização."
-    reasoning: "Art. 84 do ECA (a contrario sensu)."
+    decision: "NÃO PRECISA DE AUTORIZAÇÃO"
+    detail: "Quando o menor vai viajar acompanhado dos dois responsáveis legais (pai e mãe), não é necessário apresentar nenhuma autorização por escrito. Basta apresentar os documentos pessoais da criança e dos pais."
+    reasoning: "A presença de ambos os genitores supre a necessidade de autorização."
 
-- name: REGRA_16_INTERNACIONAL_NAO_RESIDE_TERCEIRO
-  condition:
+- name: REGRA_INTERNACIONAL_UM_PAI
+  conditions:
     type_travel: 'internacional'
-    reside_exterior: 'nao'
-    tipo_acompanhante_internacional: 'terceiro'
+    tipo_acompanhante_internacional: 'um_dos_pais'
   result:
-    decison: "PRECISA DE AUTORIZAÇÃO"
-    detail: "Acompanhado por terceiro, exige autorização de AMBOS os pais (ou responsáveis) com firma reconhecida."
-    reasoning: "Art. 84, I, do ECA."
+    decision: "PRECISA DE AUTORIZAÇÃO (DO OUTRO GENITOR)"
+    detail: "Será necessário que o pai ou a mãe que NÃO for viajar preencha e assine um formulário de autorização com firma reconhecida em cartório. O formulário oficial está disponível no site do CNJ."
+    reasoning: "Art. 84, II, do ECA."
 
-# Nota: As regras internacionais não dependem da idade (menor_16 ou maior_16),
-# por isso os fluxos foram unificados, já que o ECA (Art. 84) fala em
-# "criança ou adolescente" (até 18 anos) para viagens internacionais.
+- name: REGRA_INTERNACIONAL_TERCEIROS
+  conditions:
+    type_travel: 'internacional'
+    tipo_acompanhante_internacional: 'terceiros'
+  result:
+    decision: "PRECISA DE AUTORIZAÇÃO (DE AMBOS OS GENITORES)"
+    detail: "O pai e a mãe precisam autorizar por escrito, usando o formulário oficial do CNJ, com as assinaturas de ambos reconhecidas em cartório."
+    reasoning: "Art. 84, I, do ECA."
