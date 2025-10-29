@@ -117,7 +117,7 @@ export default function ChatClient() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '0.5rem', flexWrap: 'wrap' }}>
                 <span style={{ marginRight: '0.5rem', fontSize: '0.9rem', color: '#6c757d' }}>Exemplo:</span>
                 <button className="btn btn-outline-secondary m-1" onClick={() => sendMessage(initialSuggestion!)}>
-                    "{initialSuggestion}"
+                    &quot;{initialSuggestion}&quot;
                 </button>
             </div>
         )}
