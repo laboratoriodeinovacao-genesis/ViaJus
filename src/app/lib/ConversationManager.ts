@@ -29,7 +29,8 @@ export class ConversationManager {
   private getNextQuestion(): { question: string; options: { text: string; value: string; }[]; questionSlot: string; } | null {
     // 1. Filtra as regras para encontrar candidatas viáveis.
     const viableRules = this.rules.filter(rule => {
-      for (const key in rule.conditions) {
+      for (const keyString in rule.conditions) {
+        const key = keyString as keyof ISlots;
         // Se um slot já preenchido contradiz a condição da regra, ela não é viável.
         if (this.slots.hasOwnProperty(key) && this.slots[key] !== rule.conditions[key]) {
           return false;
@@ -40,7 +41,8 @@ export class ConversationManager {
 
     // 2. Itera sobre as regras viáveis para encontrar o primeiro slot em falta.
     for (const rule of viableRules) {
-      for (const conditionKey in rule.conditions) {
+      for (const conditionKeyString in rule.conditions) {
+        const conditionKey = conditionKeyString as keyof ISlots;
         // Se o slot necessário para esta condição ainda não foi preenchido, faz a pergunta.
         if (!this.slots.hasOwnProperty(conditionKey)) {
           const entity = this.entities.find(e => e.name === conditionKey);
@@ -61,7 +63,8 @@ export class ConversationManager {
   public async processInput(userInput: string, answeredSlot?: { name: string; value: string }): Promise<ConversationResponse> {
     // 1. Se uma resposta direta foi fornecida (clique de botão), preenche o slot diretamente.
     if (answeredSlot) {
-      this.slots[answeredSlot.name] = answeredSlot.value;
+      const slotName = answeredSlot.name as keyof ISlots;
+      this.slots[slotName] = answeredSlot.value;
     } 
     // 2. Se não, e houver texto livre, usa a NLU para extrair entidades.
     else if (userInput) {
@@ -74,7 +77,7 @@ export class ConversationManager {
         const { intent, ...slots } = extracted.entities;
         pureSlots = slots;
       } else {
-        const { intent, ...slots } = extracted;
+        const { intent, ...slots } = extracted as (Partial<ISlots> & { intent?: string });
         pureSlots = slots;
       }
 

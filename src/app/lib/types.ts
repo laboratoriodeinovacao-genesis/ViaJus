@@ -6,12 +6,7 @@ export interface IEntity {
     options?: { text: string; value: string; }[];
 }
 
-export interface ICondition {
-    // [] -> define type key
-
-    // : string | number -> defines what value is associated with each key, "|" represents a union 
-    [key: string]: string | number | null;
-}
+export type ICondition = Partial<ISlots>;
 
 export interface IResult {
     ruleName: string; // Adicionado para armazenar o nome da regra que disparou este resultado
@@ -29,8 +24,6 @@ export interface IRule {
 
 //
 export type ISlots = {
-    [key: string]: string | number | null;
-    
     age: string | null;
     type_travel: string | null;
     type_companion_nacional_bellow_16: string | null;
