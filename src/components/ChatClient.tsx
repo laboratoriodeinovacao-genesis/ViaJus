@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { IMessage, ISlots } from '@/app/lib/types';
 
 export default function ChatClient() {
@@ -15,6 +15,15 @@ export default function ChatClient() {
   const [initialSuggestion, setInitialSuggestion] = useState<string | null>(
     "Vou fazer uma viagem nacional com meu filho de 10 anos"
   );
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isLoading]);
 
   const sendMessage = async (messageText: string, answeredSlot?: { name: string; value: string }) => {
     if (!messageText.trim()) return;
@@ -70,9 +79,18 @@ export default function ChatClient() {
   };
 
   return (
-    <div style={{ maxWidth: '700px', margin: 'auto', boxShadow: '0 4px 8px rgba(0,0,0,0.1)', border: '1px solid #dee2e6', borderRadius: '0.25rem' }}>
-      <h5 className="text-center" style={{ padding: '0.75rem 1.25rem', marginBottom: '0', borderBottom: '1px solid rgba(0,0,0,.125)' }}>Assistente Virtual</h5>
-      <div className="messages-list" style={{ padding: '1rem', height: '400px', overflowY: 'auto' }}>
+    <div style={{
+      maxWidth: '700px',
+      margin: 'auto',
+      boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+      border: '1px solid #dee2e6',
+      borderRadius: '0.25rem',
+      display: 'flex',
+      flexDirection: 'column',
+      height: 'calc(85vh - 110px)' // Altura calculada para preencher a tela
+    }}>
+      <h5 className="text-center" style={{ padding: '0.75rem 1.25rem', marginBottom: '0', borderBottom: '1px solid rgba(0,0,0,.125)', flexShrink: 0 }}>Assistente Virtual</h5>
+      <div className="messages-list" style={{ flex: 1, padding: '1rem', overflowY: 'auto' }}>
         {messages.map((msg, index) => (
           <div key={index} style={{ display: 'flex', justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start', marginBottom: '0.5rem' }}>
             <div 
@@ -116,8 +134,9 @@ export default function ChatClient() {
             ))}
           </div>
         )}
+        <div ref={messagesEndRef} />
       </div>
-      <div style={{ padding: '0.75rem 1.25rem', borderTop: '1px solid rgba(0,0,0,.125)' }}>
+      <div style={{ padding: '0.75rem 1.25rem', borderTop: '1px solid rgba(0,0,0,.125)', flexShrink: 0 }}>
         <form id="chat-form" onSubmit={handleSubmit} style={{ display: 'flex' }}>
           <input
             type="text"

@@ -8,6 +8,9 @@ export type ConversationResponse =
     | { type: 'question'; question: string; options: { text: string; value: string; }[]; questionSlot: string; }
     | { type: 'final'; result: IResult };
 
+// Define os possíveis formatos da resposta da NLU para type safety
+type NluResponse = (Partial<ISlots> & { intent?: string }) | { entities: Partial<ISlots> & { intent?: string } };
+
 export class ConversationManager {
   private slots: Partial<ISlots> = {};
   private rules: IRule[];
@@ -65,14 +68,18 @@ export class ConversationManager {
     } 
     // 2. Se não, e houver texto livre, usa a NLU para extrair entidades.
     else if (userInput) {
-      const extracted = await extractEntities(userInput, []);
+      const extracted: NluResponse = await extractEntities(userInput, []);
       
-      // O modelo pode retornar os slots na raiz ou dentro de uma propriedade "entities".
-      // Esta lógica lida com ambos os casos de forma robusta.
-      const rawSlots = (extracted as any).entities || extracted;
+      let pureSlots: Partial<ISlots>;
 
-      // Remove chaves indesejadas de forma segura, sem mutação direta que possa causar problemas.
-      const { intent, entities, ...pureSlots } = rawSlots;
+      // Type guard para lidar com a resposta da NLU de forma segura
+      if ('entities' in extracted && extracted.entities) {
+        const { intent, ...slots } = extracted.entities;
+        pureSlots = slots;
+      } else {
+        const { intent, ...slots } = extracted as (Partial<ISlots> & { intent?: string });
+        pureSlots = slots;
+      }
 
       if (Object.keys(pureSlots).length > 0) {
         this.slots = { ...this.slots, ...pureSlots };

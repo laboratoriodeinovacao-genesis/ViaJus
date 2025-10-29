@@ -9,24 +9,26 @@ export function checkRules(slots: Partial<ISlots>, rules: IRule[]): IResult | nu
 
   for (const rule of rules) {
     console.log(`\n[RulesEngine] --- Verificando Regra: ${rule.name} ---`);
+    const conditions = rule.conditions;
+
     // Pula regras malformadas ou que não têm condições.
-    if (!rule.conditions || Object.keys(rule.conditions).length === 0) {
+    if (!conditions || Object.keys(conditions).length === 0) {
       console.log('[RulesEngine] Regra pulada (sem condições).');
       continue;
     }
 
     let allConditionsMet = true;
+    const conditionKeys = Object.keys(conditions) as Array<keyof ISlots>;
 
-    for (const key in rule.conditions) {
-      const conditionKey = key as keyof ISlots;
-      const conditionValue = rule.conditions[conditionKey];
-      const slotValue = slots[conditionKey];
+    for (const key of conditionKeys) {
+      const conditionValue = conditions[key];
+      const slotValue = slots[key];
       
-      console.log(`[RulesEngine] Condição: ${conditionKey} === '${conditionValue}'`);
+      console.log(`[RulesEngine] Condição: ${key} === '${conditionValue}'`);
       console.log(`[RulesEngine] Valor do Slot: '${slotValue}'`);
 
       // Se um slot exigido pela condição da regra NÃO estiver nos slots coletados
-      if (!slots.hasOwnProperty(conditionKey)) {
+      if (!slots.hasOwnProperty(key)) {
         console.log('[RulesEngine] Resultado: FALHOU (Slot não encontrado)');
         allConditionsMet = false;
         break;
