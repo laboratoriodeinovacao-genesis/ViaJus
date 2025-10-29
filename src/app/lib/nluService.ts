@@ -1,6 +1,6 @@
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { ISlots, IEntity } from './types';
+import { ISlots, IEntity, NluResponse } from './types';
 import { loadEntities } from './configReader'; // Importar o loader
 
 const apiKey = process.env.GEMINI_API_KEY;
@@ -27,7 +27,7 @@ const entitySchema = allEntities.map(e => ({
 export async function extractEntities(
   userInput: string,
   options: string[] = []
-): Promise<Partial<ISlots> & { intent?: string }> {
+): Promise<NluResponse> {
 
   const prompt = `
     Você é um assistente NLU (Natural Language Understanding) especialista em extrair informações para um chatbot de autorização de viagem de menores.
@@ -62,7 +62,7 @@ export async function extractEntities(
     const text = result.response.text().replace(/```json|```/g, '').trim();
     // Adiciona um fallback para o caso de o modelo retornar um JSON vazio ou malformado
     if (!text || text === '{}') return {};
-    return JSON.parse(text) as Partial<ISlots> & { intent?: string };
+    return JSON.parse(text) as NluResponse; // Cast to NluResponse
   } catch (e) {
     console.error("Erro na NLU Service:", e);
     console.error("Prompt que causou o erro:", prompt);

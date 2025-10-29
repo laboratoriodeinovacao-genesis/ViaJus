@@ -1,5 +1,5 @@
 import { extractEntities } from './nluService';
-import { ISlots, IRule, IResult, IEntity } from './types';
+import { ISlots, IRule, IResult, IEntity, NluResponse } from './types';
 import { loadRules, loadEntities } from './configReader';
 import { checkRules } from './rulesEngine';
 
@@ -7,9 +7,6 @@ import { checkRules } from './rulesEngine';
 export type ConversationResponse = 
     | { type: 'question'; question: string; options: { text: string; value: string; }[]; questionSlot: string; }
     | { type: 'final'; result: IResult };
-
-// Define os possíveis formatos da resposta da NLU para type safety
-type NluResponse = (Partial<ISlots> & { intent?: string }) | { entities: Partial<ISlots> & { intent?: string } };
 
 export class ConversationManager {
   private slots: Partial<ISlots> = {};
@@ -77,7 +74,7 @@ export class ConversationManager {
         const { intent, ...slots } = extracted.entities;
         pureSlots = slots;
       } else {
-        const { intent, ...slots } = extracted as (Partial<ISlots> & { intent?: string });
+        const { intent, ...slots } = extracted;
         pureSlots = slots;
       }
 

@@ -54,3 +54,5 @@ export interface IMessage {
   sender: 'user' | 'assistant';
   text: string;
 }
+
+export type NluResponse = (Partial<ISlots> & { intent?: string }) | { entities: Partial<ISlots> & { intent?: string } };
