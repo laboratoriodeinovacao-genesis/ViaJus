@@ -32,14 +32,17 @@ nodes:
   tipo-viagem:
     id: 'tipo-viagem'
     type: 'question'
+    fills_slot: 'type_travel'
     text: |
       Qual o tipo de viagem será feita?
 
       (Os documentos e autorizações mudam para viagens nacionais e internacionais.)
     options:
       - text: "Nacional"
+        value: 'nacional'
         next: 'idade-nacional'
       - text: "Internacional"
+        value: 'internacional'
         next: 'acompanhante-internacional'
 
   # -----------------------------------------------------------------
@@ -48,14 +51,17 @@ nodes:
   idade-nacional:
     id: 'idade-nacional'
     type: 'question'
+    fills_slot: 'age'
     text: |
       Qual a idade da criança ou adolescente que vai viajar?
       
       A exigência de autorização varia conforme a idade da criança ou adolescente.
     options:
       - text: "Menor de 16 anos"
+        value: 'menor_16'
         next: 'acompanhante-nacional-menor-16'
       - text: "16 anos ou mais"
+        value: 'maior_16'
         next: 'final-nacional-maior-16' 
         
   final-nacional-maior-16:
@@ -63,12 +69,13 @@ nodes:
     type: 'final'
     outcome_type: 'info'
     title: "Viagem Nacional (Maior de 16 anos)"
-    description: " Adolescentes a partir de 16 anos completos não precisam de qualquer autorização para viajar desacompanhados em todo território nacional, desde que estejam portando documento original de identificação com foto."
+    description: "Adolescentes a partir de 16 anos completos não precisam de qualquer autorização para viajar desacompanhados em todo território nacional, desde que estejam portando documento original de identificação com foto."
 
   # -- FLUXO NACIONAL: MENOR DE 16 ANOS
   acompanhante-nacional-menor-16:
     id: 'acompanhante-nacional-menor-16'
     type: 'question'
+    fills_slot: 'type_companion_nacional_bellow_16'
     text: |
       Com quem a criança/adolescente vai viajar?
       
@@ -76,12 +83,16 @@ nodes:
       Isso ajuda a verificar se é necessária autorização judicial ou não.
     options:
       - text: "Sozinha"
+        value: 'sozinho'
         next: 'final-nacional-sozinho-menor-16'
       - text: "Pais ou responsáveis"
+        value: 'pais'
         next: 'final-nacional-pais-menor-16'
       - text: "Tios ou Avós"
+        value: 'parentes'
         next: 'final-nacional-parentes-menor-16'
       - text: "Terceiros"
+        value: 'terceiros'
         next: 'final-nacional-terceiros-menor-16'
       - text: "Pela tripulação de bordo"
         next: 'tipo-transporte-tripulacao'
@@ -245,20 +256,21 @@ nodes:
   acompanhante-internacional:
     id: 'acompanhante-internacional'
     type: 'question'
+    fills_slot: 'tipo_acompanhante_internacional'
     text: "Com quem a criança/adolescente vai viajar?"
     options:
       - text: "Com ambos os pais"
+        value: 'ambos_pais'
         next: 'final-internacional-ambos-pais'
       - text: "Só com o pai ou só com a mãe"
+        value: 'um_dos_pais'
         next: 'final-internacional-um-pai'
       - text: "Pessoas que não sejam pai ou a mãe"
+        value: 'terceiros'
         next: 'final-internacional-terceiros'
-      # Adicionando a opção para maiores de 16 anos aqui, se aplicável ao fluxo internacional.
-      # Se a idade é uma ramificação ANTES do acompanhante, precisamos ajustar.
-      # No original, a idade era perguntada APENAS no fluxo nacional.
-      # Para internacional, a idade não era uma bifurcação inicial clara antes do acompanhante.
-      # Vou adicionar um nó para perguntar a idade no fluxo internacional, para tratar o n'final-internacional-maior-16' corretamente.
-      - text: "Adolescente (16 anos ou mais)" # Nova opção para lidar com maiores de 16 internacional
+      - text: "Adolescente (16 anos ou mais)"
+        value: 'maior_16'
+        fills_slot: 'age' # This option fills a different slot
         next: 'final-internacional-maior-16'
         
   final-internacional-ambos-pais:

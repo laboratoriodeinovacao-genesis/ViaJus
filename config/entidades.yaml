@@ -1,10 +1,10 @@
 # entidades.yml
 # (Este arquivo define o "formulário" a ser preenchido)
 
-- name: idade_menor
+- name: age
   question: "Qual a idade do menor?"
 
-- name: tipo_viagem
+- name: type_travel
   question: "A viagem é nacional ou internacional?"
 
 - name: reside_exterior

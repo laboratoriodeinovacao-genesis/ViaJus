@@ -1,23 +1,22 @@
 
 import { NextResponse } from 'next/server';
-import { DecisionTreeConversation } from '@/app/lib/ConversationManager';
+import { ConversationManager } from '@/app/lib/ConversationManager';
 import { IAssistantAction, ISlots } from '@/app/lib/types';
 
-// NOTA: Em uma aplicação real, você precisaria de uma forma de gerenciar o estado da conversa
-// para cada usuário. Por exemplo, usando sessões, um banco de dados ou um cache.
-// Para este exemplo, vamos criar uma nova instância a cada requisição, o que significa
-// que a conversa recomeça a cada mensagem.
+// NOTA: Em uma aplicação real, o estado da conversa (slots) precisaria ser gerenciado
+// entre as requisições (ex: via sessão, cache ou no próprio cliente).
+// Para simplificar, a cada nova mensagem do usuário, reiniciamos o processo,
+// mas a lógica de conclusão rápida pode finalizar a conversa em uma única chamada.
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const userInput: string = body.message;
+    // No futuro, poderíamos receber os slots da requisição anterior
+    // const previousSlots: Partial<ISlots> = body.slots || {};
 
-    // Como a conversa não tem estado, criamos uma nova instância a cada vez.
-    const conversation = new DecisionTreeConversation();
-
-    // Opcional: Se o front-end estivesse mantendo o estado dos slots, poderíamos carregá-los aqui.
-    // conversation.setSlots(body.slots);
+    // Cria uma nova instância do gerenciador para cada requisição.
+    const conversation = new ConversationManager(/* previousSlots */);
 
     const currentNode = await conversation.processInput(userInput);
 
@@ -26,27 +25,26 @@ export async function POST(request: Request) {
     if (currentNode.type === 'final') {
       action = {
         type: 'final',
-        answer: `${currentNode.title}: ${currentNode.description}`,
+        answer: `${currentNode.title}\n\n${currentNode.description}`,
         decision: currentNode.outcome_type || 'info',
       };
     } else {
       action = {
         type: 'question',
         answer: currentNode.text || 'O que você gostaria de fazer?',
-        options: currentNode.options?.map(opt => opt.text),
+        options: currentNode.options?.map(opt => opt.text) || [],
       };
     }
 
-    // Opcional: Retornar os slots atualizados para o front-end, se ele precisar.
-    // const updatedSlots = conversation.getSlots();
+    const updatedSlots = conversation.getSlots();
 
-    return NextResponse.json({ action, slots: {} as ISlots }); // Slots vazios por enquanto
+    return NextResponse.json({ action, slots: updatedSlots });
 
   } catch (error) {
-    console.error(error);
+    console.error('Error processing chat message:', error);
     const action: IAssistantAction = {
       type: 'error',
-      answer: "Desculpe, ocorreu um erro interno. Por favor, tente novamente."
+      answer: "Desculpe, ocorreu um erro inesperado ao processar sua mensagem. Por favor, tente novamente."
     };
     return NextResponse.json({ action, slots: {} as ISlots }, { status: 500 });
   }
