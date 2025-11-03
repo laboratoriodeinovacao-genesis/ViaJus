@@ -148,10 +148,6 @@ nodes:
       **Atenção:** Apresente os documentos no momento do embarque, diretamente à empresa de transporte. Se faltar algum documento, a viagem não será permitida.
 
       *Válido apenas para viagens dentro do Brasil (entre cidades ou estados).*
-
-      Baixar modelo de autorização
-      (https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
-
       
   final-nacional-terceiros-menor-16:
     id: 'final-nacional-terceiros-menor-16'
@@ -169,6 +165,9 @@ nodes:
       **Atenção:** Apresente os documentos no momento do embarque, diretamente à empresa de transporte. Se faltar algum documento, a viagem não será permitida.
 
       *Válido apenas para viagens dentro do Brasil (entre cidades ou estados).*
+      
+      Baixar modelo de autorização
+      (https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
 
   tipo-transporte-tripulacao:
     id: 'tipo-transporte-tripulacao'
