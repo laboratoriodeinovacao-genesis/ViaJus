@@ -114,7 +114,8 @@ nodes:
 
       *Válido apenas para viagens nacionais (entre municípios ou entre estados).*
       
-      [Baixar modelo de autorização](https://www.cnj.jus.br/wp-content/uploads/2019/09/Formul%C3%A1rio-Padr%C3%A3o-de-Autoriza%C3%A7%C3%A3o-de-Viagem-Nacional-e-Internacional-1.pdf)
+      Baixar modelo de autorização
+      (https://drive.google.com/file/d/1kEYfPkQy3JIBlrdw6n5UTDKyMfA4dZQa/view?usp=drive_link)
 
   final-nacional-pais-menor-16:
     id: 'final-nacional-pais-menor-16'
@@ -147,6 +148,9 @@ nodes:
       **Atenção:** Apresente os documentos no momento do embarque, diretamente à empresa de transporte. Se faltar algum documento, a viagem não será permitida.
 
       *Válido apenas para viagens dentro do Brasil (entre cidades ou estados).*
+
+      Baixar modelo de autorização
+      (https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
 
       
   final-nacional-terceiros-menor-16:
