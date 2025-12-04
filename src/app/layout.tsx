@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google"; 
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -24,10 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${inter.variable} font-sans`}>
-      <body
-        className="d-flex flex-column min-vh-100">
+      <body className="flex flex-col min-h-screen">
         <Header />
-        <main className="flex-grow-1">
+        <main className="flex-grow">
           {children}
         </main>
         <Footer />
