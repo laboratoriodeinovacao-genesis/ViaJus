@@ -10,7 +10,7 @@ nodes:
 
       Escolha uma opção para continuar.
     options:
-      - text: "1.  Tirar autorização de viagem."
+      - text: "Emitir nova autorização."
         next: 'tipo-viagem'
       - text: "2.  Falar com uma pessoa."
         next: 'final-falar-atendente'
@@ -34,14 +34,12 @@ nodes:
     id: 'tipo-viagem'
     type: 'question'
     fills_slot: 'type_travel'
-    text: |
-
-      A viagem será nacional (dentro do Brasil) ou internacional (fora do Brasil)?
+    text: 'Qual é o destino da viagem?'
     options:
-      - text: "Nacional."
+      - text: "Nacional (dentro do Brasil)"
         value: 'nacional'
         next: 'idade-nacional'
-      - text: "Internacional."
+      - text: "Internacional (para o exterior)"
         value: 'internacional'
         next: 'acompanhante-internacional'
 
@@ -51,9 +49,7 @@ nodes:
     type: 'question'
     fills_slot: 'age'
     text: |
-      A viagem será nacional (dentro do Brasil) ou internacional (fora do Brasil)?
-      
-      A exigência de autorização varia conforme a idade da criança ou adolescente.
+      A exigência de autorização varia conforme a idade da criança ou adolescente. Qual a idade?
     options:
       - text: "Menos de 16 anos."
         value: 'menor_16'

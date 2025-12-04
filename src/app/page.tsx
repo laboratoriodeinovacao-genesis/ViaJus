@@ -1,29 +1,23 @@
-import { Button } from 'react-bootstrap'
+"use client"
+import { Button, Card } from 'react-bootstrap';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar/Navbar';
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <div className='p-10 flex flex-col items-center justify-center'> 
-        <div className='p-2 font-bold text-lg md:text-xl'>Olá! Sou o assistente virtual do Tribunal de Justiça.</div>
-        <p className='p-2 pb-5 text-base md:text-lg'>Estou aqui para ajudar você a solicitar a autorização de viagem para crianças e adolescentes.</p>
-        <p className='p-2 text-base md:text-lg'>Escolha uma opção:</p>
-        <div className='flex flex-row items-center'>
-          <Link href="pages/formulario">
-            <Button className="m-2">
-              Iniciar Formulário
+    <div className="d-flex flex-column justify-content-center align-items-center flex-grow-1">
+      <Card style={{ width: '100%', maxWidth: '500px' }} className="p-4 p-md-5 shadow-sm border-0 rounded-lg">
+        <Card.Body className="text-center">
+          <h1 className='font-bold text-xl md:text-2xl mb-3'>Assistente Virtual ViaJus</h1>
+          <p className='text-base md:text-lg mb-4'>
+            Emita a autorização de viagem para crianças e adolescentes de forma rápida e segura.
+          </p>
+          <Link href="/pages/formulario" passHref>
+            <Button variant="primary" size="lg" className="w-100">
+              Emitir Autorização Agora
             </Button>
           </Link>
-          <Link href="pages/chat">
-            <Button className="m-2">
-              Conversar comigo
-            </Button>
-          </Link>
-        </div>
-      </div>
-    </>
+        </Card.Body>
+      </Card>
+    </div>
   );
 }
-

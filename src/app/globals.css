@@ -5,7 +5,7 @@
   --color-dark-blue: #0a243b;
   --color-light-gray: #f3f3f3;
   --color-teal-accent: #21bdcb;
-  --font-sans: var(--font-montserrat); 
+  --font-sans: var(--font-inter); 
 }
 
 body {  
@@ -43,3 +43,18 @@ body {
   background-color: #0d6efd; /* Cor azul primária do Bootstrap */
   color: white;
 }
+
+
+/* Custom Button Styles */
+.btn-primary {
+  background-color: var(--color-dark-blue) !important;
+  border-color: var(--color-dark-blue) !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background-color: #0f3b5f !important; /* Lighter shade for hover */
+  border-color: #0f3b5f !important;
+  color: white !important;
+}
+
