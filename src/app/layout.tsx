@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google"; 
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header/Header";
-import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 
-export const montserrat = Montserrat({
-  subsets: ['cyrillic', 'latin'], 
+export const inter = Inter({
+  subsets: ['latin'], 
   weight: ['400', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-montserrat',  
+  style: ['normal'],
+  variable: '--font-inter',
 })
 
 export const metadata: Metadata = {
@@ -24,11 +22,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${montserrat.variable} font-sans`}>
-      <body
-        className="d-flex flex-column min-vh-100">
+    <html lang="pt-BR" className={`${inter.variable} font-sans`}>
+      <body className="flex flex-col min-h-screen">
         <Header />
-        <main className="flex-grow-1">
+        <main className="flex flex-grow">
           {children}
         </main>
         <Footer />

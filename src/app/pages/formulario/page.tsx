@@ -1,25 +1,23 @@
 import { loadDecisionTree } from '@/app/lib/decision-tree-loader';
 import DecisionTreeClient from '@/components/DecisionTreeClient';
-import ConfigurationError from '@/components/ConfigurationError'; 
-import { Container, Row, Col } from 'react-bootstrap'; 
+import ConfigurationError from '@/components/ConfigurationError';
 
 export default async function Formulario() {
   const decisionTree = loadDecisionTree();
-  const startNode = decisionTree.nodes[decisionTree.startNode];
+  const startNode = decisionTree.nodes['tipo-viagem'];
 
   if (!startNode) {
-    return <ConfigurationError missingNodeId={decisionTree.startNode} />;
+    return <ConfigurationError missingNodeId='tipo-viagem' />;
   }
 
   return (
-    <>
-      <Container as="section" className="py-5">
-        <DecisionTreeClient 
-          nodes={decisionTree.nodes} 
-          startNode={startNode} 
-        />
-      </Container>
-    </>
+    <div className="flex flex-col items-center justify-center flex-grow p-4">
+      <DecisionTreeClient
+        nodes={decisionTree.nodes}
+        startNode={startNode}
+      />
+    </div>
   );
 }
+
 
