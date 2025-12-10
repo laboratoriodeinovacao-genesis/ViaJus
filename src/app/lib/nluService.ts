@@ -1,6 +1,6 @@
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { ISlots, IEntity, NluResponse } from './types';
+import { IEntity, NluResponse } from './types';
 import { loadEntities } from './configReader'; // Importar o loader
 
 const apiKey = process.env.GEMINI_API_KEY;
