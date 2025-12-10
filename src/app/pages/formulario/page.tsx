@@ -11,12 +11,12 @@ export default async function Formulario() {
   }
 
   return (
-    <main className="flex flex-col items-center justify-center flex-grow p-4">
+    <div className="flex flex-col items-center justify-center flex-grow p-4">
       <DecisionTreeClient
         nodes={decisionTree.nodes}
         startNode={startNode}
       />
-    </main>
+    </div>
   );
 }
 

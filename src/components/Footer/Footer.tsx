@@ -24,7 +24,7 @@ export default function Footer() {
                             className="grayscale hover:grayscale-0 transition-all"
                         />
                     </a>
-                    <a href="https://genesis.tjro.jus.br/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://sites.google.com/tjro.jus.br/genesislab/" target="_blank" rel="noopener noreferrer">
                         <Image
                             src="/logoGenesis.svg"
                             alt="Logo Genesis"

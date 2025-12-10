@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${inter.variable} font-sans`}>
       <body className="flex flex-col min-h-screen">
         <Header />
-        <main className="flex-grow">
+        <main className="flex flex-grow">
           {children}
         </main>
         <Footer />

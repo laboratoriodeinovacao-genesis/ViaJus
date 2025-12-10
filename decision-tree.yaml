@@ -99,19 +99,21 @@ nodes:
     outcome_type: 'info'
     title: "Menor de 16 anos viajando sozinho."
     description: |
-      Menores de 16 anos **não podem viajar sozinhos** dentro do Brasil sem autorização judicial. 
-      *Exceção: quando a viagem acontece dentro da mesma região metropolitana (a capital e os municípios vizinhos integrados por lei).*
+      Menores de 16 anos **não podem viajar sozinhos** dentro do Brasil sem autorização judicial. Para isso, é preciso preencher um formulário e solicitar a autorização a um juiz da Vara da Infância e da Juventude.
+      
+      Escolha uma opção para obter o formulário:
+
+      <br />
+      [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
+      <br />
+      [**Baixar Formulário em Branco (PDF)**](https://drive.google.com/file/d/1kEYfPkQy3JIBlrdw6n5UTDKyMfA4dZQa/view?usp=drive_link)
+      <br />
 
       ## Documentos obrigatórios para embarque:
-      * Autorização judicial emitida por juiz da Vara da Infância e da Juventude.
+      * Autorização judicial emitida pelo juiz.
       * Documento da criança ou adolescente: RG ou certidão de nascimento.
       
       **Atenção:** Apresente os documentos no momento do embarque, diretamente à empresa de transporte. Se faltar qualquer documento, a viagem pode ser impedida.
-
-      *Válido apenas para viagens nacionais (entre municípios ou entre estados).*
-      
-      Baixar modelo de autorização
-      (https://drive.google.com/file/d/1kEYfPkQy3JIBlrdw6n5UTDKyMfA4dZQa/view?usp=drive_link)
 
   final-nacional-pais-menor-16:
     id: 'final-nacional-pais-menor-16'
@@ -153,18 +155,22 @@ nodes:
     description: |
       **Importante:** Crianças e adolescentes menores de 16 anos **só podem viajar com terceiros** (sem parentesco) se tiverem autorização por escrito dos pais ou responsáveis, com firma reconhecida em cartório.
 
+      Escolha uma das opções abaixo:
+
+      <br />
+      [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
+      <br />
+      [**Baixar Formulário em Branco (PDF)**](https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
+      <br />
+
       ## Documentos necessários para embarcar:
-      * Autorização dos pais ou responsáveis, com firma reconhecida.
+      * Autorização preenchida e com firma reconhecida em cartório.
       * Documento de identidade com foto do acompanhante (RG).
       * Documento da criança ou adolescente (RG ou certidão de nascimento).
       
       **Atenção:** Apresente os documentos no momento do embarque, diretamente à empresa de transporte. Se faltar algum documento, a viagem não será permitida.
 
       *Válido apenas para viagens dentro do Brasil (entre cidades ou estados).*
-      
-      Baixar modelo de autorização
-      (https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
-
   tipo-transporte-tripulacao:
     id: 'tipo-transporte-tripulacao'
     type: 'question'
@@ -193,14 +199,19 @@ nodes:
     outcome_type: 'info'
     title: "Viagem de menor desacompanhado (Gol ou Azul)."
     description: |
-      A viagem é permitida apenas se o serviço de menor desacompanhado for contratado e somente em voos diretos.
+      A viagem é permitida apenas se o serviço de menor desacompanhado for contratado e somente em voos diretos. Para isso, é necessária uma autorização dos pais com firma reconhecida.
 
-      Documentos necessários
-      Documento da criança: RG ou passaporte;
-      Autorização dos pais ou responsáveis, com firma reconhecida em cartório;
-      Cópia do RG dos pais ou responsáveis;
-      Formulário da companhia aérea, preenchido e assinado.
-      Antes de comprar a passagem, confirme as regras com a companhia aérea.
+      Escolha uma opção:
+      
+      <br />
+      [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
+      <br />
+      [**Baixar Formulário em Branco (PDF)**](https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
+      <br />
+
+      ## Documentos Adicionais:
+      * Cópia do RG dos pais ou responsáveis.
+      * Formulário da companhia aérea, preenchido e assinado.
 
       
   final-aereo-outras:
@@ -209,14 +220,20 @@ nodes:
     outcome_type: 'info'
     title: "Viagem de menor desacompanhado – outra companhia aérea."
     description: |
-      As regras podem mudar de uma empresa para outra.
-      Em geral, é obrigatório contratar o serviço de menor desacompanhado.
-      Documentos mais comuns exigidos
-      Documento da criança: RG ou passaporte;
-      Autorização dos pais ou responsáveis, com firma reconhecida em cartório;
-      Cópia dos documentos dos pais ou responsáveis;
-      Formulário da companhia aérea, quando exigido.
-      Antes da viagem, confirme as regras com a companhia aérea escolhida.
+      As regras podem mudar de uma empresa para outra, mas a autorização dos pais com firma reconhecida é quase sempre exigida, além do serviço de menor desacompanhado.
+
+      Escolha uma opção:
+      
+      <br />
+      [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
+      <br />
+      [**Baixar Formulário em Branco (PDF)**](https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
+      <br />
+
+      ## O que fazer:
+      * Antes da viagem, confirme todas as regras com a companhia aérea escolhida.
+      * Contrate o serviço de menor desacompanhado.
+      * Leve a autorização e os demais documentos exigidos pela empresa.
 
       
   final-terrestre-sozinho:
@@ -225,17 +242,17 @@ nodes:
     outcome_type: 'info'
     title: "Viagem terrestre de menor de 16 anos desacompanhado"
     description: |
-      A criança ou adolescente só pode viajar sozinho se tiver:
-      Autorização por escrito dos pais ou responsáveis, com firma reconhecida em cartório;
-      Documento da criança (RG ou certidão de nascimento).
-      As regras seguem a ANTT (Agência Nacional de Transportes Terrestres).
-      Antes da viagem, confirme as exigências com a empresa de ônibus.
+      Para viajar sozinho em transporte terrestre (ônibus, carro), a criança ou adolescente precisa de uma autorização por escrito dos pais ou responsáveis, com firma reconhecida em cartório.
+      
+      Escolha uma opção:
 
-      Como fazer a autorização
-      Escreva a autorização e assine.
-      Leve ao cartório para reconhecer a firma.
-      Separe o documento da criança (RG ou certidão de nascimento).
-      Entre em contato com a empresa para confirmar as regras antes da viagem.
+      <br />
+      [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
+      <br />
+      [**Baixar Formulário em Branco (PDF)**](https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
+      <br />
+      
+      **Lembre-se:** As regras seguem a ANTT (Agência Nacional de Transportes Terrestres). Antes da viagem, confirme as exigências com a empresa de ônibus.
 
   final-fluvial-sozinho:
     id: 'final-fluvial-sozinho'
@@ -243,17 +260,17 @@ nodes:
     outcome_type: 'info'
     title: "Viagem fluvial de menor de 16 anos desacompanhado"
     description: |
-      As regras podem variar entre as empresas de transporte fluvial.
-      Em geral, a criança ou adolescente só pode viajar sozinho se apresentar:
-      Autorização assinada pelos pais ou responsáveis, com firma reconhecida em cartório;
-      Documento da criança (original ou cópia autenticada).
-      Antes da viagem, confirme as regras com a transportadora.
+      Para viajar sozinho em transporte fluvial (barco), a criança ou adolescente geralmente precisa de uma autorização assinada pelos pais ou responsáveis, com firma reconhecida.
+
+      Escolha uma opção:
+
+      <br />
+      [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
+      <br />
+      [**Baixar Formulário em Branco (PDF)**](https://drive.google.com/file/d/1GE_-5aQJsG0Sk3LefsNS6ewACyvlDCoV/view?usp=sharing)
+      <br />
       
-      Como fazer a autorização
-      Preencha e assine a autorização.
-      Leve ao cartório para reconhecer a firma.
-      Separe o documento da criança (original ou cópia autenticada).
-      Entre em contato com a empresa fluvial para confirmar as exigências antes da viagem.
+      **Atenção:** As regras podem variar entre as empresas. Antes da viagem, confirme as regras com a transportadora.
 
       
   # -----------------------------------------------------------------
@@ -295,36 +312,58 @@ nodes:
     outcome_type: 'info'
     title: "Viagem internacional de menor com apenas um dos pais"
     description: |
-      Quando a criança ou o adolescente viaja apenas com o pai ou a mãe, é obrigatório apresentar uma autorização de viagem assinada pelo outro responsável.
+      Quando a criança ou o adolescente viaja apenas com o pai ou a mãe, é obrigatório apresentar uma autorização de viagem assinada pelo outro responsável, com firma reconhecida.
 
-      Baixe o formulário oficial aqui:
-      https://www.cnj.jus.br/wp-content/uploads/2024/04/formulario-padrao-de-autorizacao-de-viagem-internacional-2024-04-05.pdf
+      Escolha uma das opções abaixo:
 
-      Como fazer a autorização
-      Preencha o formulário com todos os dados corretos.
-      O pai ou a mãe que não vai viajar deve assinar o documento.
-      Leve o formulário ao cartório para reconhecer a firma da assinatura.
-      No dia da viagem, apresente a autorização reconhecida no aeroporto.
+      <br />
+
+      [**Gerar Autorização Internacional Online**](/pages/auto-internacional)
+
+      *Preencha os dados no nosso sistema e ele gera o documento pronto para impressão.*
+
+      <br />
+
+      [**Baixar Formulário em Branco (PDF)**](https://www.cnj.jus.br/wp-content/uploads/2024/04/formulario-padrao-de-autorizacao-de-viagem-internacional-2024-04-05.pdf)
+
+      *Para baixar o modelo oficial e preencher manually.*
       
-      ⚠️ Atenção:
-      Sem a autorização com firma reconhecida em cartório, a criança ou adolescente não poderá embarcar.
+      <br />
 
+      ## Próximos Passos:
+      1. Após o preenchimento, imprima a autorização.
+      2. O responsável que **não** vai viajar deve assinar o documento.
+      3. Leve a autorização assinada a um cartório para reconhecer a firma.
       
+      **Atenção:** Sem a autorização com firma reconhecida, o embarque não será permitido.
+
   final-internacional-terceiros:
     id: 'final-internacional-terceiros'
     type: 'final'
     outcome_type: 'info'
     title: "Viagem internacional de menor com terceiros"
     description: |
-      Quando a criança ou o adolescente viaja com outra pessoa que não seja o pai ou a mãe, é obrigatório apresentar uma autorização assinada pelos dois responsáveis legais.
+      Quando a criança ou o adolescente viaja com outra pessoa que não seja pai ou mãe, é obrigatório apresentar uma autorização assinada por **ambos** os responsáveis, com firma reconhecida.
 
-      https://www.cnj.jus.br/wp-content/uploads/2024/04/formulario-padrao-de-autorizacao-de-viagem-internacional-2024-04-05.pdf
+      Escolha uma das opções abaixo:
 
-      Como preencher a autorização
-      Preencha o formulário com os dados da criança e da pessoa que vai acompanhá-la.
-      O pai e a mãe devem assinar o documento.
-      Leve o formulário ao cartório para reconhecer as duas assinaturas.
-      Apresente o formulário com firmas reconhecidas no momento do embarque.
+      <br />
+
+      [**Gerar Autorização Internacional Online**](/pages/auto-internacional)
+
+      *Preencha os dados no nosso sistema e ele gera o documento pronto para impressão.*
+
+      <br />
+
+      [**Baixar Formulário em Branco (PDF)**](https://www.cnj.jus.br/wp-content/uploads/2024/04/formulario-padrao-de-autorizacao-de-viagem-internacional-2024-04-05.pdf)
+
+      *Para baixar o modelo oficial e preencher manualmente.*
+
+      <br />
+
+      ## Próximos Passos:
+      1. Após o preenchimento, imprima a autorização.
+      2. Ambos os responsáveis devem assinar o documento.
+      3. Leve a autorização assinada a um cartório para reconhecer as firmas.
       
-      ⚠️ Atenção:
-      Sem a autorização com firmas reconhecidas em cartório, a criança ou adolescente não poderá embarcar.
+      **Atenção:** Sem a autorização com as duas firmas reconhecidas, o embarque não será permitido.
