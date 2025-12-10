@@ -75,10 +75,10 @@ export class ConversationManager {
 
       // Type guard para lidar com a resposta da NLU de forma segura
       if ('entities' in extracted && extracted.entities) {
-        const { intent, ...slots } = extracted.entities;
+        const { ...slots } = extracted.entities;
         pureSlots = slots;
       } else {
-        const { intent, ...slots } = extracted as (Partial<ISlots> & { intent?: string });
+        const { ...slots } = extracted as (Partial<ISlots> & { intent?: string });
         pureSlots = slots;
       }
 

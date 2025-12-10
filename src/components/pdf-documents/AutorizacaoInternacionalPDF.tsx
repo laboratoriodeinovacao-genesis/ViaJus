@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
 });
 
 // Helper para renderizar campo ou linha
-const Campo = ({ val, width }: { val?: string, width?: number }) => {
+const Campo = ({ val }: { val?: string }) => {
   const content = val ? ` ${val} ` : '__________________________';
   return <Text style={styles.value}>{content}</Text>;
 };

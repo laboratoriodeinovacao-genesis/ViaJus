@@ -92,7 +92,7 @@ export default function PaginaAutorizacaoNacional() {
   }, [dadosFormulario]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setDadosFormulario({ ...dadosFormulario, [e.target.name]: e.target.value as any });
+    setDadosFormulario({ ...dadosFormulario, [e.target.name]: e.target.value as string });
   };
 
   return (
