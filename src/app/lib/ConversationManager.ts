@@ -1,4 +1,4 @@
-import { extractEntities } from './nluService';
+import { extractEntities, isNluConfigured } from './nluService';
 import { ISlots, IRule, IResult, IEntity, NluResponse } from './types';
 import { loadRules, loadEntities } from './configReader';
 import { checkRules } from './rulesEngine';
@@ -69,6 +69,13 @@ export class ConversationManager {
     } 
     // 2. Se não, e houver texto livre, usa a NLU para extrair entidades.
     else if (userInput) {
+      if (!isNluConfigured) {
+        return { 
+          type: 'unrecognized', 
+          message: 'O assistente de linguagem natural está desativado no momento. Por favor, utilize as opções (botões) para navegar.' 
+        };
+      }
+
       const extracted: NluResponse = await extractEntities(userInput, []);
       
       let pureSlots: Partial<ISlots>;

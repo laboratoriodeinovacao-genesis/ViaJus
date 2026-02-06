@@ -5,22 +5,20 @@ import { loadEntities } from './configReader'; // Importar o loader
 
 const apiKey = process.env.GEMINI_API_KEY;
 
-if (!apiKey) {
-  throw new Error("A variável de ambiente GEMINI_API_KEY não está definida.");
+export const isNluConfigured = !!apiKey;
+
+if (!isNluConfigured) {
+  console.warn("AVISO: GEMINI_API_KEY não definida. O chat funcionará apenas via botões.");
 }
 
-const genAI = new GoogleGenerativeAI(apiKey);
-
-const model = genAI.getGenerativeModel({
-  model: "models/gemini-flash-lite-latest", // Usando um modelo mais recente
-});
+const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
+const model = genAI ? genAI.getGenerativeModel({ model: "models/gemini-flash-lite-latest" }) : null;
 
 // Carrega as entidades uma vez quando o módulo é inicializado
 const allEntities: IEntity[] = loadEntities();
 const entitySchema = allEntities.map(e => ({
   name: e.name,
   question: e.question,
-  // Fornece os valores possíveis como contexto para a IA
   options: e.options ? e.options.map(opt => opt.value) : undefined
 }));
 
@@ -28,6 +26,9 @@ export async function extractEntities(
   userInput: string,
   options: string[] = []
 ): Promise<NluResponse> {
+  if (!model) {
+    return {}; // Retorna vazio se a IA estiver offline
+  }
 
   const prompt = `
     Você é um assistente NLU (Natural Language Understanding) especialista em extrair informações para um chatbot de autorização de viagem de menores.
