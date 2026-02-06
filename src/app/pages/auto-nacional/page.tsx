@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import type { DadosFormularioNacional } from '@/app/lib/types';
-import PDFPreviewNacional from '@/components/PDFPreviewNacional';
+import PDFPreview from '@/components/PDFPreview';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { AutorizacaoNacionalPDF } from '@/components/pdf-documents/AutorizacaoNacionalPDF';
 
@@ -301,7 +301,11 @@ export default function PaginaAutorizacaoNacional() {
       <div className="w-full md:w-1/2 bg-gray-100 flex flex-col justify-center items-center p-4">
         <div className="shadow-2xl w-full max-w-2xl md:max-w-none aspect-[210/297] md:aspect-auto md:h-full bg-white border rounded-lg">
           {isClient ? (
-            <PDFPreviewNacional key={JSON.stringify(debouncedDados)} dados={debouncedDados} />
+            <PDFPreview 
+              key={JSON.stringify(debouncedDados)} 
+              document={<AutorizacaoNacionalPDF dados={debouncedDados} />} 
+              fileName="autorizacao_viagem_nacional.pdf"
+            />
           ) : (
             <div className="flex justify-center items-center h-full text-gray-500">
               Carregando preview...

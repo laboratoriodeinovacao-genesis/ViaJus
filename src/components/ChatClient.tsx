@@ -8,11 +8,11 @@ export default function ChatClient() {
   const [messages, setMessages] = useState<IMessage[]>([
     { sender: 'assistant', text: 'Olá! Sou seu assistente de autorização de viagem. Qual sua dúvida?' }
   ]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [inputMessage, setInputMessage] = useState('');
-  const [options, setOptions] = useState<{ text: string; value: string; }[]>([]);
-  const [slots, setSlots] = useState<Partial<ISlots>>({});
-  const [questionSlot, setQuestionSlot] = useState<string | null>(null);
+  const [isLoading, setIsLoading]                 = useState(false);
+  const [inputMessage, setInputMessage]           = useState('');
+  const [options, setOptions]                     = useState<{ text: string; value: string; }[]>([]);
+  const [slots, setSlots]                         = useState<Partial<ISlots>>({});
+  const [questionSlot, setQuestionSlot]           = useState<string | null>(null);
   const [initialSuggestion, setInitialSuggestion] = useState<string | null>(
     "Vou fazer uma viagem nacional com meu filho de 10 anos"
   );

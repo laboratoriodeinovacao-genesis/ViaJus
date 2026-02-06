@@ -70,7 +70,7 @@
 - name: REGRA_INTERNACIONAL_TERCEIROS
   conditions:
     type_travel: 'internacional'
-    tipo_acompanhante_internacional: 'terceiros'
+    tipo_acompanhante_internacional: 'desacompanhado_terceiros'
   result:
     decision: "PRECISA DE AUTORIZAÇÃO (DE AMBOS OS GENITORES)"
     detail: "O pai e a mãe precisam autorizar por escrito, usando o formulário oficial do CNJ, com as assinaturas de ambos reconhecidas em cartório."

@@ -1,70 +1,11 @@
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer';
+import { Page, Text, View, Document } from '@react-pdf/renderer';
 import type { DadosFormularioNacional } from '@/app/lib/types';
-
-const styles = StyleSheet.create({
-  page: {
-    padding: 40,
-    fontSize: 11, // Ajustei levemente para caber tudo
-    fontFamily: 'Helvetica',
-    lineHeight: 1.4,
-  },
-  headerBox: {
-    border: '1px solid black',
-    padding: 10,
-    marginBottom: 10,
-    textAlign: 'center',
-  },
-  title: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
-  },
-  subtitle: {
-    fontSize: 9,
-    marginTop: 4,
-    fontStyle: 'italic',
-  },
-  section: {
-    marginBottom: 8,
-    textAlign: 'justify',
-  },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    marginBottom: 2,
-  },
-  bold: {
-    fontWeight: 'bold', 
-    fontSize: 11, 
-  },
-  centerBold: {
-    fontSize: 12, 
-    fontWeight: 'bold', 
-    textDecoration: 'underline',
-    marginTop: 15,
-    marginBottom: 15,
-  },
-  signatureArea: {
-    marginTop: 30,
-    alignItems: 'center',
-  },
-  signatureLine: {
-    width: 400,
-    borderBottomWidth: 1,
-    marginTop: 30,
-    marginBottom: 5,
-  },
-  // Utilitário para sublinhar campos vazios
-  field: {
-    textDecoration: 'underline',
-  }
-});
+import { commonStyles } from './styles';
 
 // Helper para renderizar texto ou linha pontilhada se vazio
 const Campo = ({ valor, placeholder = '________________' }: { valor?: string, placeholder?: string }) => (
-  <Text style={styles.bold}>{valor ? ` ${valor} ` : ` ${placeholder} `}</Text>
+  <Text style={commonStyles.fieldValue}>{valor ? ` ${valor} ` : ` ${placeholder} `}</Text>
 );
 
 // Helper para Checkbox
@@ -74,30 +15,30 @@ const Check = ({ checked }: { checked: boolean }) => (
 
 export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacional }) => (
   <Document>
-    <Page size="A4" style={styles.page}>
+    <Page size="A4" style={commonStyles.page}>
       
       {/* Cabeçalho */}
-      <View style={styles.headerBox}>
-        <Text style={styles.title}>AUTORIZAÇÃO DE VIAGEM NACIONAL DESACOMPANHADO</Text>
-        <Text style={styles.title}>PARA CRIANÇAS E ADOLESCENTES COM MENOS DE 16 ANOS</Text>
-        <Text style={styles.subtitle}>Fundamento: Resolução CNJ 295/2019</Text>
+      <View style={commonStyles.headerBox}>
+        <Text style={commonStyles.title}>AUTORIZAÇÃO DE VIAGEM NACIONAL DESACOMPANHADO</Text>
+        <Text style={commonStyles.title}>PARA CRIANÇAS E ADOLESCENTES COM MENOS DE 16 ANOS</Text>
+        <Text style={commonStyles.subtitle}>Fundamento: Resolução CNJ 295/2019</Text>
       </View>
 
       {/* Validade */}
-      <View style={[styles.row, { justifyContent: 'center', marginBottom: 15 }]}>
+      <View style={[commonStyles.row, { justifyContent: 'center', marginBottom: 15 }]}>
         <Text>Válida até: </Text>
         <Campo valor={dados.validade} placeholder="__/__/____" />
-        <Text style={{ fontSize: 9 }}>(no máximo dois anos a partir da data da emissão)</Text>
+        <Text style={commonStyles.smallText}>(no máximo dois anos a partir da data da emissão)</Text>
       </View>
 
       {/* Dados do Responsável */}
-      <View style={styles.section}>
-        <View style={styles.row}>
+      <View style={commonStyles.textBlock}>
+        <View style={commonStyles.row}>
           <Text>Eu, </Text>
           <Campo valor={dados.responsavelNome} placeholder="______________________________________________________" />
         </View>
         
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Text>Portador(a) do RG: </Text>
           <Campo valor={dados.responsavelRg} placeholder="__________" />
           <Text> / </Text>
@@ -107,11 +48,11 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Text>, residente na</Text>
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Campo valor={dados.responsavelEndereco} placeholder="_____________________________________________________________________" />
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Text>Bairro: </Text>
           <Campo valor={dados.responsavelBairro} placeholder="___________________" />
           <Text>; Cidade/Estado: </Text>
@@ -120,7 +61,7 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Campo valor={dados.responsavelUf} placeholder="___" />
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Text>Celular: (</Text>
           <Campo valor={dados.responsavelTelefone?.substring(0,2)} placeholder="__" />
           <Text>) </Text>
@@ -129,7 +70,7 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Campo valor={dados.responsavelEmail} placeholder="___________________________________" />
         </View>
 
-        <View style={[styles.row, { marginTop: 5 }]}>
+        <View style={[commonStyles.row, { marginTop: 5 }]}>
           <Text>Na qualidade de: </Text>
           <Text> <Check checked={dados.responsavelTipo === 'mae'} /> Mãe; </Text>
           <Text> <Check checked={dados.responsavelTipo === 'pai'} /> Pai; </Text>
@@ -141,12 +82,12 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
 
       {/* Título Central */}
       <View style={{ alignItems: 'center' }}>
-        <Text style={styles.centerBold}>AUTORIZO A VIAJAR DESACOMPANHADO(A)</Text>
+        <Text style={commonStyles.centerBold}>AUTORIZO A VIAJAR DESACOMPANHADO(A)</Text>
       </View>
 
       {/* Tipo de Viagem */}
-      <View style={styles.section}>
-        <View style={styles.row}>
+      <View style={commonStyles.textBlock}>
+        <View style={commonStyles.row}>
           <Check checked={dados.tipoViagem === 'especifico'} />
           <Text> especificamente para </Text>
           <Campo valor={dados.cidadeDestino} placeholder="__________________________________" />
@@ -154,21 +95,21 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Campo valor={dados.ufDestino} placeholder="__" />
           <Text> (ida e volta); ou</Text>
         </View>
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Check checked={dados.tipoViagem === 'livre'} />
           <Text> livremente pelo território nacional</Text>
         </View>
       </View>
 
       {/* Dados do Menor */}
-      <View style={styles.section}>
-        <View style={styles.row}>
+      <View style={commonStyles.textBlock}>
+        <View style={commonStyles.row}>
           <Text>a criança / o adolescente </Text>
           <Campo valor={dados.menorNome} placeholder="__________________________________________________" />
           <Text>,</Text>
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Text>nascido(a) no dia </Text>
           <Campo valor={dados.menorNascimento} placeholder="__/__/____" />
           <Text>, na cidade </Text>
@@ -177,7 +118,7 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Campo valor={dados.menorUfNasc} placeholder="____" />
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Text>Portador(a) do RG: </Text>
           <Campo valor={dados.menorRg} placeholder="__________" />
           <Text> / </Text>
@@ -187,11 +128,11 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Text>, residente na</Text>
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Campo valor={dados.menorEndereco} placeholder="_____________________________________________________________________" />
         </View>
 
-        <View style={styles.row}>
+        <View style={commonStyles.row}>
           <Text>Bairro: </Text>
           <Campo valor={dados.menorBairro} placeholder="___________________" />
           <Text>; Cidade/Estado: </Text>
@@ -202,8 +143,8 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
       </View>
 
       {/* Assinatura */}
-      <View style={styles.signatureArea}>
-        <View style={styles.row}>
+      <View style={commonStyles.signatureArea}>
+        <View style={commonStyles.row}>
           <Campo valor={dados.responsavelCidade} placeholder="____________________" />
           <Text>, </Text>
           <Campo valor={dados.dataEmissaoDia} placeholder="___" />
@@ -214,10 +155,10 @@ export const AutorizacaoNacionalPDF = ({ dados }: { dados: DadosFormularioNacion
           <Text>.</Text>
         </View>
         
-        <View style={styles.signatureLine} />
-        <Text style={styles.bold}>{dados.responsavelNome}</Text>
-        <Text style={{ fontSize: 9 }}>Assinatura de pai, mãe, tutor, guardião ou rep. legal do menor de 16 anos</Text>
-        <Text style={{ fontSize: 9, fontStyle: 'italic' }}>(Obrigatório o reconhecimento de firma, conforme Resolução CNJ 295/2019)</Text>
+        <View style={commonStyles.signatureLine} />
+        <Text style={commonStyles.fieldValue}>{dados.responsavelNome}</Text>
+        <Text style={commonStyles.smallText}>Assinatura de pai, mãe, tutor, guardião ou rep. legal do menor de 16 anos</Text>
+        <Text style={[commonStyles.smallText, commonStyles.italic]}>(Obrigatório o reconhecimento de firma, conforme Resolução CNJ 295/2019)</Text>
       </View>
 
     </Page>

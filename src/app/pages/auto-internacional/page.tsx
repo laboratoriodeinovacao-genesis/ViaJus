@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import type { DadosInternacional } from '@/app/lib/types';
-import PDFPreviewInternacional from '@/components/PDFPreviewInternacional';
+import PDFPreview from '@/components/PDFPreview';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { AutorizacaoInternacionalPDF } from '@/components/pdf-documents/AutorizacaoInternacionalPDF';
 
@@ -361,7 +361,11 @@ export default function PaginaAutorizacaoInternacional() {
       <div className="w-full md:w-1/2 bg-gray-100 flex flex-col justify-center items-center p-4">
         <div className="shadow-2xl w-full max-w-2xl md:max-w-none aspect-[210/297] md:aspect-auto md:h-full bg-white border rounded-lg">
           {isClient ? (
-            <PDFPreviewInternacional key={JSON.stringify(debouncedDados)} dados={debouncedDados} />
+            <PDFPreview 
+              key={JSON.stringify(debouncedDados)} 
+              document={<AutorizacaoInternacionalPDF dados={debouncedDados} />} 
+              fileName="autorizacao_viagem_internacional.pdf"
+            />
           ) : (
             <div className="flex justify-center items-center h-full text-gray-500">
               Carregando preview...
