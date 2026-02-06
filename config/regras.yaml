@@ -14,9 +14,9 @@
     age: 'menor_16'
     type_companion_nacional_bellow_16: 'sozinho'
   result:
-    decision: "PRECISA DE AUTORIZAÇÃO JUDICIAL"
-    detail: "Menores de 16 anos não podem viajar sozinhos em território nacional sem autorização judicial, exceto se for dentro da mesma região metropolitana. Documentos obrigatórios para embarque: – Autorização judicial emitida por juiz da Vara da Infância e Juventude; – Documento da criança/adolescente: RG ou certidão de nascimento."
-    reasoning: "Conforme Art. 83 do ECA."
+    decision: "PRECISA DE AUTORIZAÇÃO (DOS PAIS OU JUDICIAL)"
+    detail: "Menores de 16 anos podem viajar desacompanhados se tiverem uma autorização particular escrita por pai, mãe ou responsável legal, com firma reconhecida em cartório. A autorização judicial é alternativa caso os pais não possam emitir."
+    reasoning: "Conforme Art. 83 do ECA e Resolução CNJ nº 295/2019."
 
 - name: REGRA_NACIONAL_MENOR_16_PAIS
   conditions:

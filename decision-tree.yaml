@@ -99,9 +99,11 @@ nodes:
     outcome_type: 'info'
     title: "Menor de 16 anos viajando sozinho."
     description: |
-      Menores de 16 anos **não podem viajar sozinhos** dentro do Brasil sem autorização judicial. Para isso, é preciso preencher um formulário e solicitar a autorização a um juiz da Vara da Infância e da Juventude.
+      Menores de 16 anos **precisam de autorização** para viajar sozinhos dentro do Brasil.
       
-      Escolha uma opção para obter o formulário:
+      Essa autorização pode ser particular (assinada pelos pais com firma reconhecida em cartório) **OU** judicial.
+
+      Escolha uma opção para obter o formulário de autorização dos pais:
 
       <br />
       [**Gerar Autorização Nacional Online**](/pages/auto-nacional)
@@ -110,7 +112,7 @@ nodes:
       <br />
 
       ## Documentos obrigatórios para embarque:
-      * Autorização judicial emitida pelo juiz.
+      * Autorização (Particular com firma reconhecida OU Judicial).
       * Documento da criança ou adolescente: RG ou certidão de nascimento.
       
       **Atenção:** Apresente os documentos no momento do embarque, diretamente à empresa de transporte. Se faltar qualquer documento, a viagem pode ser impedida.
