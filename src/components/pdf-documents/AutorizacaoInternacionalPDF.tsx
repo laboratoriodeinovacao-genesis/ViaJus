@@ -2,12 +2,12 @@ import React from 'react';
 import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer';
 import type { DadosInternacional } from '@/app/lib/types';
 import { commonStyles } from './styles';
+import { Campo, Check, getNomeMes } from './PDFPrimitives';
 
 const styles = StyleSheet.create({
   page: {
     ...commonStyles.page,
-    fontSize: 10, // Fonte menor para caber tudo
-    lineHeight: 1.3,
+    // Removido override de fontSize para manter consistência
   },
   obsBox: {
     marginTop: 10,
@@ -15,29 +15,6 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   }
 });
-
-// Helper para renderizar campo ou linha
-const Campo = ({ val, minWidth = 100 }: { val?: string, minWidth?: number }) => {
-  const content = val && val.trim().length > 0 ? ` ${val} ` : '_'.repeat(Math.floor(minWidth / 4));
-  return <Text style={[commonStyles.fieldValue, commonStyles.fieldUnderline]}>{content}</Text>;
-};
-
-// Helper para checkbox
-const Check = ({ label, checked }: { label: string, checked: boolean }) => (
-  <Text style={commonStyles.checkbox}>
-    [{checked ? 'X' : ' '}] {label}
-  </Text>
-);
-
-// Helper para obter nome do mês
-const getNomeMes = (mesNumerico: string) => {
-  const meses = [
-    'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
-    'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
-  ];
-  const index = parseInt(mesNumerico, 10) - 1;
-  return meses[index] || mesNumerico;
-};
 
 export const AutorizacaoInternacionalPDF = ({ dados }: { dados: DadosInternacional }) => {
   const temResp2 = !!(dados.resp2Nome && dados.resp2Nome.trim().length > 0);
@@ -51,31 +28,33 @@ export const AutorizacaoInternacionalPDF = ({ dados }: { dados: DadosInternacion
           <Text style={commonStyles.title}>FORMULÁRIO PADRÃO DE AUTORIZAÇÃO DE VIAGEM INTERNACIONAL</Text>
           <Text style={commonStyles.title}>PARA CRIANÇAS OU ADOLESCENTES</Text>
           <Text style={commonStyles.subtitle}>Fundamento: Resolução CNJ nº 131/2011</Text>
-          
-          <View style={{ position: 'absolute', right: 10, top: 35, flexDirection: 'row' }}>
-             <Text style={{ fontSize: 9 }}>Válida até: </Text>
-             <Text style={{ fontWeight: 'bold', textDecoration: 'underline' }}>{dados.validade || '__/__/____'}</Text>
-          </View>
+        </View>
+
+        {/* Validade - Padronizado com Nacional */}
+        <View style={[commonStyles.row, { justifyContent: 'center', marginBottom: 15 }]}>
+          <Text>Válida até: </Text>
+          <Campo valor={dados.validade} placeholder="__/__/____" />
+          <Text style={commonStyles.smallText}>(no máximo dois anos a partir da data da emissão)</Text>
         </View>
 
         {/* --- RESPONSÁVEL 1 --- */}
         <View style={commonStyles.textBlock}>
           <Text style={commonStyles.label}>Eu, </Text>
-          <Campo val={dados.resp1Nome} minWidth={200} />
+          <Campo valor={dados.resp1Nome} minWidth={200} />
           <Text>, portador(a) da Cédula de Identidade/Passaporte n. </Text>
-          <Campo val={dados.resp1Doc} minWidth={80} />
+          <Campo valor={dados.resp1Doc} minWidth={80} />
           <Text>, expedida(o) pela </Text>
-          <Campo val={dados.resp1Orgao} minWidth={50} />
+          <Campo valor={dados.resp1Orgao} minWidth={50} />
           <Text>, data de expedição </Text>
-          <Campo val={dados.resp1DataExp} minWidth={60} />
+          <Campo valor={dados.resp1DataExp} minWidth={60} />
           <Text>, residente à </Text>
-          <Campo val={dados.resp1Endereco} minWidth={200} />
+          <Campo valor={dados.resp1Endereco} minWidth={200} />
           <Text>, na cidade de </Text>
-          <Campo val={dados.resp1Cidade} minWidth={100} />
+          <Campo valor={dados.resp1Cidade} minWidth={100} />
           <Text>, UF: </Text>
-          <Campo val={dados.resp1Uf} minWidth={30} />
+          <Campo valor={dados.resp1Uf} minWidth={30} />
           <Text>, tel. de contato: </Text>
-          <Campo val={dados.resp1Tel} minWidth={80} />
+          <Campo valor={dados.resp1Tel} minWidth={80} />
           <Text>, na qualidade de: </Text>
           <Check label="PAI" checked={dados.resp1Tipo === 'pai'} />
           <Check label="MÃE" checked={dados.resp1Tipo === 'mae'} />
@@ -87,21 +66,21 @@ export const AutorizacaoInternacionalPDF = ({ dados }: { dados: DadosInternacion
         {temResp2 && (
           <View style={commonStyles.textBlock}>
             <Text>e </Text>
-            <Campo val={dados.resp2Nome} minWidth={200} />
+            <Campo valor={dados.resp2Nome} minWidth={200} />
             <Text>, portador(a) da Cédula de Identidade/Passaporte n. </Text>
-            <Campo val={dados.resp2Doc} minWidth={80} />
+            <Campo valor={dados.resp2Doc} minWidth={80} />
             <Text>, expedida(o) pela </Text>
-            <Campo val={dados.resp2Orgao} minWidth={50} />
+            <Campo valor={dados.resp2Orgao} minWidth={50} />
             <Text>, data de expedição </Text>
-            <Campo val={dados.resp2DataExp} minWidth={60} />
+            <Campo valor={dados.resp2DataExp} minWidth={60} />
             <Text>, residente à </Text>
-            <Campo val={dados.resp2Endereco} minWidth={200} />
+            <Campo valor={dados.resp2Endereco} minWidth={200} />
             <Text>, na cidade de </Text>
-            <Campo val={dados.resp2Cidade} minWidth={100} />
+            <Campo valor={dados.resp2Cidade} minWidth={100} />
             <Text>, UF: </Text>
-            <Campo val={dados.resp2Uf} minWidth={30} />
+            <Campo valor={dados.resp2Uf} minWidth={30} />
             <Text>, tel. de contato: </Text>
-            <Campo val={dados.resp2Tel} minWidth={80} />
+            <Campo valor={dados.resp2Tel} minWidth={80} />
             <Text>, na qualidade de: </Text>
             <Check label="PAI" checked={dados.resp2Tipo === 'pai'} />
             <Check label="MÃE" checked={dados.resp2Tipo === 'mae'} />
@@ -116,20 +95,20 @@ export const AutorizacaoInternacionalPDF = ({ dados }: { dados: DadosInternacion
 
         {/* --- MENOR --- */}
         <View style={commonStyles.textBlock}>
-          <Campo val={dados.menorNome} minWidth={200} />
+          <Campo valor={dados.menorNome} minWidth={200} />
           <Text>, nascido(a) em </Text>
-          <Campo val={dados.menorNasc} minWidth={60} />
+          <Campo valor={dados.menorNasc} minWidth={60} />
           <Text>, sexo: </Text>
           <Check label="Masc." checked={dados.menorSexo === 'masc'} />
           <Check label="Fem." checked={dados.menorSexo === 'fem'} />
           <Text>, natural de </Text>
-          <Campo val={dados.menorNaturalidade} minWidth={100} />
+          <Campo valor={dados.menorNaturalidade} minWidth={100} />
           <Text>. Passaporte/Identidade nº </Text>
-          <Campo val={dados.menorDoc} minWidth={80} />
+          <Campo valor={dados.menorDoc} minWidth={80} />
           <Text>, expedido(a) pela </Text>
-          <Campo val={dados.menorOrgao} minWidth={50} />
+          <Campo valor={dados.menorOrgao} minWidth={50} />
           <Text> em </Text>
-          <Campo val={dados.menorDataExp} minWidth={60} />
+          <Campo valor={dados.menorDataExp} minWidth={60} />
         </View>
         
 
@@ -138,19 +117,19 @@ export const AutorizacaoInternacionalPDF = ({ dados }: { dados: DadosInternacion
           <Text>viaje com destino ao </Text>
           <Text style={{ fontWeight: 'bold' }}> EXTERIOR </Text>
           <Text>, na companhia de </Text>
-          <Campo val={dados.acompanhanteNome} minWidth={200} />
+          <Campo valor={dados.acompanhanteNome} minWidth={200} />
           <Text>, portador(a) do Passaporte/Identidade n. </Text>
-          <Campo val={dados.acompanhanteDoc} minWidth={80} />
+          <Campo valor={dados.acompanhanteDoc} minWidth={80} />
           <Text>, expedido(a) pela </Text>
-          <Campo val={dados.acompanhanteOrgao} minWidth={50} />
+          <Campo valor={dados.acompanhanteOrgao} minWidth={50} />
           <Text> em </Text>
-          <Campo val={dados.acompanhanteDataExp} minWidth={60} />
+          <Campo valor={dados.acompanhanteDataExp} minWidth={60} />
           <Text>, residente </Text>
-          <Campo val={dados.acompanhanteEndereco} minWidth={200} />
+          <Campo valor={dados.acompanhanteEndereco} minWidth={200} />
           <Text>, na cidade de </Text>
-          <Campo val={dados.acompanhanteCidade} minWidth={100} />
+          <Campo valor={dados.acompanhanteCidade} minWidth={100} />
           <Text>, UF: </Text>
-          <Campo val={dados.acompanhanteUf} minWidth={30} />
+          <Campo valor={dados.acompanhanteUf} minWidth={30} />
           <Text>.</Text>
         </View>
 
@@ -163,13 +142,13 @@ export const AutorizacaoInternacionalPDF = ({ dados }: { dados: DadosInternacion
         <View style={commonStyles.signatureArea}>
           <View style={{ flexDirection: 'row', marginBottom: 20 }}>
             <Text>Local/Data: </Text>
-            <Campo val={dados.cidadeAssinatura} minWidth={100} />
+            <Campo valor={dados.cidadeAssinatura} minWidth={100} />
             <Text>, </Text>
-            <Campo val={dados.dia} minWidth={30} />
+            <Campo valor={dados.dia} minWidth={30} />
             <Text> de </Text>
-            <Campo val={getNomeMes(dados.mes)} minWidth={80} />
-            <Text> de 20</Text>
-            <Campo val={dados.ano} minWidth={30} />
+            <Campo valor={getNomeMes(dados.mes)} minWidth={80} />
+            <Text> de </Text>
+            <Campo valor={dados.ano} minWidth={30} />
             <Text>.</Text>
           </View>
 

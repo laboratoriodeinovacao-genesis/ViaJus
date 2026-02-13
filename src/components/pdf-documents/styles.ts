@@ -46,10 +46,12 @@ export const commonStyles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   fieldUnderline: {
-    textDecoration: 'underline',
+    borderBottomWidth: 0.5,
+    borderBottomColor: 'black',
   },
   checkbox: {
     marginHorizontal: 2,
+    fontSize: 10,
   },
   signatureArea: {
     marginTop: 30,
