@@ -256,21 +256,38 @@ export default function ChatClient() {
         )}
         {/* Bolha de sugestão inicial */}
         {initialSuggestion && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '0.5rem', flexWrap: 'wrap' }}>
-                <span style={{ marginRight: '0.5rem', fontSize: '0.9rem', color: '#6c757d' }}>Exemplo:</span>
-                <button className="btn btn-outline-secondary m-1" onClick={() => sendMessage(initialSuggestion!)}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', paddingTop: '10px', gap: '10px' }}>
+                <span style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#555' }}>Exemplo:</span>
+                <button 
+                  onClick={() => sendMessage(initialSuggestion!)}
+                  style={{
+                    backgroundColor: '#e7f3ff',
+                    color: '#007bff',
+                    border: '2px solid #007bff',
+                    padding: '8px 16px',
+                    borderRadius: '20px',
+                    cursor: 'pointer',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                    transition: 'all 0.2s'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#d0e7ff'}
+                  onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#e7f3ff'}
+                >
                     &quot;{initialSuggestion}&quot;
                 </button>
             </div>
         )}
         {/* Bolhas de opções da conversa */}
         {options.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', paddingTop: '0.5rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', paddingTop: '15px' }}>
             {options.map((option, index) => (
               <button 
                 key={index} 
-                className="btn btn-outline-primary m-1" 
-                onClick={() => sendMessage(option.text, { name: questionSlot!, value: option.value })}>
+                className="chat-option-button"
+                onClick={() => sendMessage(option.text, { name: questionSlot!, value: option.value })}
+              >
                 {option.text}
               </button>
             ))}
@@ -278,9 +295,24 @@ export default function ChatClient() {
         )}
         {/* Bolha de sugestão para input não reconhecido */}
         {showUnrecognizedSuggestion && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '0.5rem', flexWrap: 'wrap' }}>
-                <span style={{ marginRight: '0.5rem', fontSize: '0.9rem', color: '#6c757d' }}>Tente:</span>
-                <button className="btn btn-outline-secondary m-1" onClick={() => sendMessage(unrecognizedSuggestionText)}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', paddingTop: '15px', gap: '10px' }}>
+                <span style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#555' }}>Tente clicar:</span>
+                <button 
+                  onClick={() => sendMessage(unrecognizedSuggestionText)}
+                  style={{
+                    backgroundColor: '#f8f9fa',
+                    color: '#333',
+                    border: '2px solid #ccc',
+                    padding: '8px 16px',
+                    borderRadius: '20px',
+                    cursor: 'pointer',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#e2e6ea'}
+                  onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
+                >
                     &quot;{unrecognizedSuggestionText}&quot;
                 </button>
             </div>

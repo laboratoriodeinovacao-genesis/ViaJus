@@ -58,3 +58,26 @@ body {
   color: white !important;
 }
 
+/* CLASSE DE EMERGÊNCIA PARA BOTÕES DO CHAT */
+.chat-option-button {
+  background-color: #0a243b !important;
+  color: white !important;
+  border: 2px solid #0a243b !important;
+  padding: 10px 22px !important;
+  border-radius: 30px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+  margin: 5px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+  text-decoration: none !important;
+  font-size: 16px !important;
+  transition: all 0.2s ease !important;
+}
+
+.chat-option-button:hover {
+  background-color: #1a4a7a !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4) !important;
+}
+
